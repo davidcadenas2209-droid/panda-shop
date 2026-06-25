@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panda Shop | Panel de Administración</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anybody:wght@400;700;800&amp;family=Hanken+Grotesk:wght@400;700&amp;family=Space+Mono:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#2f3131",
+                    "surface-container-high": "#2a2a2a",
+                    "tertiary-container": "#6a6c6c",
+                    "inverse-primary": "#9000de",
+                    "secondary-container": "#474746",
+                    "secondary-fixed": "#e5e2e1",
+                    "outline": "#9a8ca0",
+                    "secondary": "#c8c6c5",
+                    "surface-bright": "#3a3939",
+                    "tertiary": "#c6c6c7",
+                    "inverse-surface": "#e5e2e1",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "on-secondary-fixed-variant": "#474746",
+                    "on-background": "#e5e2e1",
+                    "background": "#000000",
+                    "on-error-container": "#ffdad6",
+                    "error-container": "#93000a",
+                    "on-primary-container": "#f9e8ff",
+                    "on-tertiary-container": "#eeeeee",
+                    "surface-container-lowest": "#000000",
+                    "on-secondary-container": "#b7b5b4",
+                    "on-surface-variant": "#d1c1d7",
+                    "surface-dim": "#000000",
+                    "surface-variant": "#353534",
+                    "outline-variant": "#4e4355",
+                    "inverse-on-surface": "#313030",
+                    "primary-fixed": "#f3daff",
+                    "primary-fixed-dim": "#e3b5ff",
+                    "surface": "#000000",
+                    "surface-container": "#201f1f",
+                    "surface-container-low": "#1c1b1b",
+                    "tertiary-fixed": "#e2e2e2",
+                    "on-secondary": "#313030",
+                    "on-primary-fixed-variant": "#6e00ab",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "surface-tint": "#e3b5ff",
+                    "primary-container": "#a020f0",
+                    "on-primary-fixed": "#2f004c",
+                    "surface-container-highest": "#353534",
+                    "error": "#ffb4ab",
+                    "on-surface": "#e5e2e1",
+                    "on-error": "#690005",
+                    "primary": "#e3b5ff",
+                    "on-primary": "#4d007a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "1rem",
+                    "stack-sm": "8px",
+                    "stack-lg": "32px",
+                    "grid-margin": "2rem",
+                    "stack-xl": "64px",
+                    "stack-md": "16px",
+                    "stack-xs": "4px",
+                    "margin-mobile": "1rem",
+                    "margin-desktop": "2rem",
+                    "container-max-width": "1280px"
+            },
+            "fontFamily": {
+                    "body-md": ["Hanken Grotesk"],
+                    "label-mono": ["Space Mono"],
+                    "headline-lg-mobile": ["Anybody"],
+                    "label-mono-bold": ["Space Mono"],
+                    "headline-md": ["Anybody"],
+                    "headline-xl": ["Anybody"],
+                    "headline-lg": ["Anybody"],
+                    "body-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "label-mono-bold": ["12px", {"lineHeight": "16px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "headline-xl": ["80px", {"lineHeight": "88px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "headline-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neo-shadow {
+            box-shadow: 4px 4px 0px 0px #e3b5ff;
+        }
+        .neo-shadow-active:active {
+            box-shadow: 0px 0px 0px 0px #e3b5ff;
+            transform: translate(4px, 4px);
+        }
+        .glitch-hover {
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .glitch-hover:hover {
+            transform: scale(1.03);
+        }
+        .scrolling-text {
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        ::selection {
+            background: #e3b5ff;
+            color: #000;
+        }
+        
+        .nav-link-hover::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: #e3b5ff;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+            transform-origin: left;
+        }
+        .nav-link-hover:hover::after {
+            transform: scaleX(1);
+        }
+        .input-box {
+            width: 100%;
+            background-color: transparent;
+            color: #e5e2e1;
+            border: 2px solid #353534;
+            border-radius: 0px;
+            padding: 0.5rem 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            font-family: 'Space Mono', monospace;
+            font-size: 14px;
+        }
+        .input-box:focus {
+            border-color: #e3b5ff;
+            box-shadow: 4px 4px 0px 0px #e3b5ff;
+        }
+        .input-box::placeholder {
+            color: #474746;
+        }
+        select.input-box {
+            background-color: #131313;
+        }
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #b7b5b4;
+            letter-spacing: 0.05em;
+        }
+        .btn {
+            padding: 0.5rem 1rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 0px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .btn--primary {
+            background-color: #e3b5ff;
+            color: #000;
+            border-color: #e3b5ff;
+        }
+        .btn--primary:hover {
+            background-color: transparent;
+            color: #e3b5ff;
+            box-shadow: 4px 4px 0px 0px #e3b5ff;
+            transform: translate(-2px, -2px);
+        }
+        .btn--ghost {
+            background-color: transparent;
+            color: #e5e2e1;
+            border-color: #353534;
+        }
+        .btn--ghost:hover {
+            border-color: #e3b5ff;
+            color: #e3b5ff;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface flex flex-col min-h-screen pt-0 m-0">
+
+    <!-- LOGIN SCREEN -->
+    <div id="login-view" class="flex flex-col items-center justify-center min-h-screen w-full px-4">
+        <div class="glass-card rounded-none p-8 max-w-md w-full shadow-xl">
+            <div class="flex justify-center mb-6">
+                <img src="/uploads/logo.png" alt="Logo" class="h-16 object-contain">
+            </div>
+            <h2 class="text-headline-md text-xl font-headline-md text-xl text-center mb-6 text-primary">Acceso Administrador</h2>
+            
+            <div id="login-error" class="hidden bg-error-container text-on-error-container p-3 rounded-none mb-4 text-sm font-medium text-center">
+                Credenciales inválidas
+            </div>
+
+            <form id="login-form" class="flex flex-col gap-4">
+                <div>
+                    <label class="form-label">Usuario</label>
+                    <input type="text" id="username" class="input-box" required placeholder="Usuario">
+                </div>
+                <div>
+                    <label class="form-label">Contraseña</label>
+                    <input type="password" id="password" class="input-box" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn--primary mt-4 w-full">Ingresar al Panel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- DASHBOARD SCREEN -->
+    <div id="dashboard-view" class="hidden flex min-h-screen w-full">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar p-6 flex flex-col gap-8">
+            <img src="/uploads/logo.png" alt="Logo Blanco" style="filter: brightness(0) invert(1);" class="h-10 object-contain self-start">
+            
+            <nav class="flex flex-col gap-2">
+                <p class="text-[10px] uppercase text-white/40 tracking-widest mb-1 px-4">Gestión</p>
+                <a href="#" id="nav-dashboard" class="flex items-center gap-3 py-2 px-4 hover:bg-[#1f1f1f]/5 rounded-none font-label-mono text-white/70 transition-colors">
+                    <span class="material-symbols-outlined">analytics</span>
+                    Dashboard
+                </a>
+                <a href="#" id="nav-homepage" class="flex items-center gap-3 py-2 px-4 hover:bg-[#1f1f1f]/5 rounded-none font-label-mono text-white/70 transition-colors">
+                    <span class="material-symbols-outlined">home</span>
+                    Inicio / SEO
+                </a>
+                <a href="#" id="nav-products" class="flex items-center gap-3 py-2 px-4 bg-[#1f1f1f]/10 rounded-none font-label-mono text-white transition-colors">
+                    <span class="material-symbols-outlined">inventory_2</span>
+                    Productos
+                </a>
+                <a href="#" id="nav-categories" class="flex items-center gap-3 py-2 px-4 hover:bg-[#1f1f1f]/5 rounded-none font-label-mono text-white/70 transition-colors">
+                    <span class="material-symbols-outlined">category</span>
+                    Categorías
+                </a>
+                <a href="#" id="nav-orders" class="flex items-center gap-3 py-2 px-4 hover:bg-[#1f1f1f]/5 rounded-none font-label-mono text-white/70 transition-colors">
+                    <span class="material-symbols-outlined">shopping_bag</span>
+                    Pedidos
+                </a>
+                <a href="#" id="nav-coupons" class="flex items-center gap-3 py-2 px-4 hover:bg-[#1f1f1f]/5 rounded-none font-label-mono text-white/70 transition-colors">
+                    <span class="material-symbols-outlined">local_offer</span>
+                    Cupones
+                </a>
+                <a href="#" id="nav-portfolio" class="flex items-center gap-3 py-2 px-4 hover:bg-[#1f1f1f]/5 rounded-none font-label-mono text-white/70 transition-colors">
+                    <span class="material-symbols-outlined">photo_library</span>
+                    Portafolio Web
+                </a>
+
+                <p class="text-[10px] uppercase text-white/40 tracking-widest mt-6 mb-1 px-4">Accesos Rápidos</p>
+                <a href="index.html" target="_blank" class="flex items-center gap-3 py-2 px-4 hover:bg-[#1f1f1f]/5 rounded-none font-label-mono text-white/70 transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">home</span>
+                    Ver Inicio
+                    <span class="material-symbols-outlined text-[14px] ml-auto opacity-40">open_in_new</span>
+                </a>
+                <a href="tienda.html" target="_blank" class="flex items-center gap-3 py-2 px-4 hover:bg-[#1f1f1f]/5 rounded-none font-label-mono text-white/70 transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">storefront</span>
+                    Ver Tienda
+                    <span class="material-symbols-outlined text-[14px] ml-auto opacity-40">open_in_new</span>
+                </a>
+
+                <a href="portafolio.html" target="_blank" class="flex items-center gap-3 py-2 px-4 hover:bg-[#1f1f1f]/5 rounded-none font-label-mono text-white/70 transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">photo_library</span>
+                    Portafolio
+                    <span class="material-symbols-outlined text-[14px] ml-auto opacity-40">open_in_new</span>
+                </a>
+                <a href="contacto.html" target="_blank" class="flex items-center gap-3 py-2 px-4 hover:bg-[#1f1f1f]/5 rounded-none font-label-mono text-white/70 transition-colors">
+                    <span class="material-symbols-outlined text-[18px]">mail</span>
+                    Contacto
+                    <span class="material-symbols-outlined text-[14px] ml-auto opacity-40">open_in_new</span>
+                </a>
+            </nav>
+
+            <button id="logout-btn" class="mt-auto flex items-center gap-3 py-2 px-4 hover:bg-error/20 text-error rounded-none font-label-mono transition-colors">
+                <span class="material-symbols-outlined">logout</span>
+                Cerrar Sesión
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            
+            <!-- DASHBOARD SECTION -->
+            <div id="dashboard-section" class="hidden">
+                <div class="flex justify-between items-center mb-8">
+                    <h1 class="text-headline-md font-display text-primary">Panel de Control</h1>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-[#1f1f1f] rounded-none p-6 shadow-sm border border-outline-variant/30 flex flex-col gap-2">
+                        <span class="material-symbols-outlined text-primary bg-primary/10 w-fit p-3 rounded-none mb-2">payments</span>
+                        <p class="text-[14px] text-secondary uppercase tracking-wider">Ingresos (Completados)</p>
+                        <h2 id="dash-revenue" class="text-headline-md font-bold text-primary">$0.00</h2>
+                    </div>
+                    <div class="bg-[#1f1f1f] rounded-none p-6 shadow-sm border border-outline-variant/30 flex flex-col gap-2">
+                        <span class="material-symbols-outlined text-[#FF9800] bg-[#FF9800]/10 w-fit p-3 rounded-none mb-2">pending_actions</span>
+                        <p class="text-[14px] text-secondary uppercase tracking-wider">Pedidos Pendientes</p>
+                        <h2 id="dash-pending" class="text-headline-md font-bold text-primary">0</h2>
+                    </div>
+                    <div class="bg-[#1f1f1f] rounded-none p-6 shadow-sm border border-outline-variant/30 flex flex-col gap-2">
+                        <span class="material-symbols-outlined text-[#00E5FF] bg-[#00E5FF]/10 w-fit p-3 rounded-none mb-2">inventory_2</span>
+                        <p class="text-[14px] text-secondary uppercase tracking-wider">Productos Activos</p>
+                        <h2 id="dash-products" class="text-headline-md font-bold text-primary">0</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATEGORIES SECTION -->
+            <div id="categories-section" class="hidden">
+                <div class="flex justify-between items-center mb-8">
+                    <h1 class="text-headline-md font-display text-primary">Categorías</h1>
+                    <button onclick="loadCategories()" class="btn btn--ghost flex items-center gap-2"><span class="material-symbols-outlined">refresh</span> Actualizar</button>
+                </div>
+                <form id="add-category-form" class="flex gap-2">
+                    <input type="text" id="new-category-name" class="input-box" placeholder="Nueva Categoría" required>
+                    <button type="submit" class="btn btn--primary">Añadir</button>
+                </form>
+                <div class="bg-[#1f1f1f] rounded-none shadow-sm border border-outline-variant/30 overflow-hidden p-6 mt-4">
+                    <div id="categories-list" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- COUPONS SECTION -->
+            <div id="coupons-section" class="hidden">
+                <div class="flex justify-between items-center mb-8">
+                    <h1 class="text-headline-md font-display text-primary">Cupones de Descuento</h1>
+                    <button onclick="loadCoupons()" class="btn btn--ghost flex items-center gap-2"><span class="material-symbols-outlined">refresh</span> Actualizar</button>
+                </div>
+                <div class="bg-[#1f1f1f] rounded-none shadow-sm border border-outline-variant/30 p-6 mb-8">
+                    <form id="add-coupon-form" class="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                        <div>
+                            <label class="form-label">Código (ej. PANDA10)</label>
+                            <input type="text" id="c-code" class="input-box uppercase" required>
+                        </div>
+                        <div>
+                            <label class="form-label">Descuento % (ej. 10 para 10%)</label>
+                            <input type="number" step="1" min="1" max="100" id="c-discount" class="input-box" required>
+                        </div>
+                        <div>
+                            <button type="submit" class="btn btn--primary w-full">Crear Cupón</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="bg-[#1f1f1f] rounded-none shadow-sm border border-outline-variant/30 overflow-hidden p-6">
+                    <div id="coupons-list" class="flex flex-col gap-2"></div>
+                </div>
+            </div>
+
+            <!-- PORTFOLIO SECTION -->
+            <div id="portfolio-section" class="hidden">
+                <div class="flex justify-between items-center mb-8">
+                    <h1 class="text-headline-md font-display text-primary">Portafolio Web</h1>
+                    <button onclick="loadPortfolio()" class="btn btn--ghost flex items-center gap-2"><span class="material-symbols-outlined">refresh</span> Actualizar</button>
+                </div>
+                <button id="add-portfolio-btn" class="btn btn--primary mb-4">
+                    <span class="material-symbols-outlined text-[20px]">add</span>
+                    Añadir Proyecto
+                </button>
+                <div id="portfolio-form-container" class="hidden bg-[#1f1f1f] rounded-none p-6 shadow-sm border border-outline-variant/30 mb-8">
+                    <form id="add-portfolio-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="form-label">Imagen</label>
+                            <input type="file" id="port-image" class="input-box" accept="image/*" required>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="form-label">Título</label>
+                            <input type="text" id="port-title" class="input-box" required>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="form-label">Descripción</label>
+                            <textarea id="port-desc" class="input-box" rows="2" required></textarea>
+                        </div>
+                        <div>
+                            <label class="form-label">Etiqueta (ej. Indumentaria)</label>
+                            <input type="text" id="port-tag" class="input-box" required>
+                        </div>
+                        <div class="md:col-span-2 flex justify-end gap-2">
+                            <button type="button" id="cancel-portfolio-btn" class="btn btn--ghost">Cancelar</button>
+                            <button type="submit" class="btn btn--primary">Guardar Proyecto</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="bg-[#1f1f1f] rounded-none shadow-sm border border-outline-variant/30 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-surface-container-low border-b border-outline-variant/50">
+                                <th class="p-4 font-label-mono text-secondary">Imagen</th>
+                                <th class="p-4 font-label-mono text-secondary">Título</th>
+                                <th class="p-4 font-label-mono text-secondary">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="portfolio-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- PRODUCTS SECTION -->
+            <div id="products-section" class="hidden">
+                <div class="flex justify-between items-center mb-8">
+                    <h1 class="text-headline-md font-display text-primary">Gestión de Productos</h1>
+                    <button onclick="loadProducts()" class="btn btn--ghost flex items-center gap-2"><span class="material-symbols-outlined">refresh</span> Actualizar</button>
+                </div>
+                <button id="add-product-btn" class="btn btn--primary mb-4">
+                    <span class="material-symbols-outlined text-[20px]">add</span>
+                    Nuevo Producto
+                </button>
+
+            <!-- Form to Add/Edit Product -->
+            <div id="product-form-container" class="hidden bg-[#1f1f1f] rounded-none p-6 shadow-sm border border-outline-variant/30 mb-8">
+                <h3 id="form-title" class="text-headline-md text-xl font-display mb-4">Añadir Producto</h3>
+                <form id="add-product-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="hidden" id="p-id" value="">
+                    <div>
+                        <label class="form-label">Nombre del Producto</label>
+                        <input type="text" id="p-name" class="input-box" required>
+                    </div>
+                    <div>
+                        <label class="form-label">Categoría</label>
+                        <select id="p-category" class="input-box" required>
+                            <option value="Camisetas">Camisetas</option>
+                            <option value="Suéter">Suéter</option>
+                            <option value="Gorras">Gorras</option>
+                            <option value="Tazas">Tazas</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label">Precio ($)</label>
+                        <input type="number" id="p-price" class="input-box" required min="0" step="0.01">
+                    </div>
+                    <div>
+                        <label class="form-label">Etiqueta (Badge)</label>
+                        <input type="text" id="p-badge" class="input-box" placeholder="Ej: Nuevo, Agotado">
+                    </div>
+                    <div>
+                        <label class="form-label">Colores (separados por coma)</label>
+                        <input type="text" id="p-colors" class="input-box" placeholder="Ej: Negro, Blanco, Rojo">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="form-label">Descripción Breve</label>
+                        <input type="text" id="p-desc" class="input-box" required>
+                    </div>
+                    <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="form-label">Imagen Principal (1)</label>
+                            <input type="file" id="p-image-1" class="input-box bg-[#1f1f1f] p-2" accept="image/*">
+                        </div>
+                        <div>
+                            <label class="form-label">Imagen Secundaria (2)</label>
+                            <input type="file" id="p-image-2" class="input-box bg-[#1f1f1f] p-2" accept="image/*">
+                        </div>
+                        <div>
+                            <label class="form-label">Imagen Secundaria (3)</label>
+                            <input type="file" id="p-image-3" class="input-box bg-[#1f1f1f] p-2" accept="image/*">
+                        </div>
+                        <div class="col-span-1 md:col-span-3">
+                            <p class="text-[10px] text-secondary mt-1">Al editar, dejar vacío mantendrá la imagen actual en esa posición.</p>
+                        </div>
+                    </div>
+                    <div class="md:col-span-2 flex justify-end gap-2 mt-2">
+                        <button type="button" id="cancel-add-btn" class="btn btn--ghost">Cancelar</button>
+                        <button type="submit" class="btn btn--primary">Guardar Producto</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Products Table -->
+            <div class="bg-[#1f1f1f] rounded-none shadow-sm border border-outline-variant/30 overflow-hidden">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-surface-container-low border-b border-outline-variant/50">
+                            <th class="p-4 font-label-mono text-secondary">Imagen</th>
+                            <th class="p-4 font-label-mono text-secondary">Nombre</th>
+                            <th class="p-4 font-label-mono text-secondary">Categoría</th>
+                            <th class="p-4 font-label-mono text-secondary">Colores</th>
+                            <th class="p-4 font-label-mono text-secondary">Precio</th>
+                            <th class="p-4 font-label-mono text-secondary">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-table-body">
+                        <!-- Filled by JS -->
+                    </tbody>
+                </table>
+            </div>
+            </div> <!-- End products-section -->
+
+            <!-- ORDERS SECTION -->
+            <div id="orders-section" class="hidden">
+                <div class="flex justify-between items-center mb-8">
+                    <h1 class="text-headline-md font-display text-primary">Pedidos Pendientes</h1>
+                    <button onclick="loadOrders()" class="btn btn--ghost flex items-center gap-2"><span class="material-symbols-outlined">refresh</span> Actualizar</button>
+                </div>
+                <div class="bg-[#1f1f1f] rounded-none shadow-sm border border-outline-variant/30 overflow-hidden">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-surface-container-low border-b border-outline-variant/50">
+                                <th class="p-4 font-label-mono text-secondary">ID / Fecha</th>
+                                <th class="p-4 font-label-mono text-secondary">Detalle</th>
+                                <th class="p-4 font-label-mono text-secondary">Total</th>
+                                <th class="p-4 font-label-mono text-secondary">Estado</th>
+                                <th class="p-4 font-label-mono text-secondary">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table-body">
+                            <!-- Filled by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div> <!-- End orders-section -->
+
+            <!-- HOMEPAGE EDITOR SECTION -->
+            <div id="homepage-section" class="hidden">
+                <div class="flex justify-between items-center mb-8">
+                    <h1 class="text-headline-md font-display text-primary">Editor de Página de Inicio</h1>
+                    <a href="index.html" target="_blank" class="btn btn--ghost flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[18px]">visibility</span>
+                        Vista Previa
+                    </a>
+                </div>
+
+                
+                <!-- SEO Editor -->
+                <div class="bg-[#1f1f1f] rounded-none p-6 shadow-sm border border-outline-variant/30 mb-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-none">search</span>
+                        <h3 class="text-headline-md text-xl font-display">SEO Global</h3>
+                    </div>
+                    <form id="seo-form" class="grid grid-cols-1 gap-4">
+                        <div>
+                            <label class="form-label">Título de la Web</label>
+                            <input type="text" id="seo-title" class="input-box" placeholder="Panda Shop">
+                        </div>
+                        <div>
+                            <label class="form-label">Descripción Meta</label>
+                            <textarea id="seo-desc" class="input-box" rows="2" placeholder="Hacemos tus ideas realidad..."></textarea>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="btn btn--primary flex items-center gap-2">
+                                <span class="material-symbols-outlined text-[18px]">save</span>
+                                Guardar SEO
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Hero Section Editor -->
+                <div class="bg-[#1f1f1f] rounded-none p-6 shadow-sm border border-outline-variant/30 mb-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-none">star</span>
+                        <h3 class="text-headline-md text-xl font-display">Sección Hero Principal</h3>
+                    </div>
+                    <form id="hero-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="form-label">Imagen Principal (Hero)</label>
+                            <input type="file" id="hero-image" class="input-box" accept="image/*">
+                            <p class="text-[10px] text-secondary mt-1">Sube una imagen para reemplazar la portada (dejar en blanco para conservar la actual).</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="form-label">Título Principal</label>
+                            <input type="text" id="hero-title" class="input-box" placeholder="Ej: Llevamos tus ideas al siguiente nivel">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="form-label">Subtítulo / Descripción</label>
+                            <textarea id="hero-subtitle" class="input-box" rows="3" placeholder="Descripción breve del negocio..."></textarea>
+                        </div>
+                        <div>
+                            <label class="form-label">Texto del Botón CTA</label>
+                            <input type="text" id="hero-cta-text" class="input-box" placeholder="Ej: Pide el tuyo">
+                        </div>
+                        <div>
+                            <label class="form-label">URL del Botón CTA</label>
+                            <input type="url" id="hero-cta-url" class="input-box" placeholder="https://wa.me/...">
+                        </div>
+                        <div class="md:col-span-2 flex justify-end">
+                            <button type="submit" class="btn btn--primary flex items-center gap-2">
+                                <span class="material-symbols-outlined text-[18px]">save</span>
+                                Guardar Hero
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Social CTA Editor -->
+                <div class="bg-[#1f1f1f] rounded-none p-6 shadow-sm border border-outline-variant/30 mb-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-none">share</span>
+                        <h3 class="text-headline-md text-xl font-display">Sección Social / Instagram</h3>
+                    </div>
+                    <form id="social-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="form-label">Título de la Sección</label>
+                            <input type="text" id="social-title" class="input-box" placeholder="Ej: Únete a la Cultura">
+                        </div>
+                        <div>
+                            <label class="form-label">Subtítulo</label>
+                            <input type="text" id="social-subtitle" class="input-box" placeholder="Ej: Descubre nuestros últimos trabajos...">
+                        </div>
+                        <div>
+                            <label class="form-label">Handle de Instagram</label>
+                            <input type="text" id="social-handle" class="input-box" placeholder="@pandashopetg">
+                        </div>
+                        <div>
+                            <label class="form-label">URL de Instagram</label>
+                            <input type="url" id="social-url" class="input-box" placeholder="https://instagram.com/pandashopetg">
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="form-label">Carrusel de Imágenes (Máx 10)</label>
+                            <input type="file" id="social-carousel-images" class="input-box bg-[#1f1f1f] p-2" accept="image/*" multiple>
+                            <p class="text-[10px] text-secondary mt-1">Selecciona múltiples imágenes para el carrusel (deja vacío para conservar las actuales).</p>
+                        </div>
+                        <div class="md:col-span-2 flex justify-end">
+                            <button type="submit" class="btn btn--primary flex items-center gap-2">
+                                <span class="material-symbols-outlined text-[18px]">save</span>
+                                Guardar Social
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Featured Categories Editor -->
+                <div class="bg-[#1f1f1f] rounded-none p-6 shadow-sm border border-outline-variant/30 mb-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-none">category</span>
+                        <h3 class="text-headline-md text-xl font-display">Nuestros Lienzos (Destacados)</h3>
+                    </div>
+                    <form id="featured-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="form-label">Título de la Sección</label>
+                            <input type="text" id="feat-title" class="input-box" placeholder="Ej: Nuestros Lienzos">
+                        </div>
+                        <div class="md:col-span-2 text-sm text-secondary mb-2">Para cambiar las imágenes, pega la URL de la imagen deseada o déjalo igual.</div>
+                        
+                        <!-- Cat 1 -->
+                        <div>
+                            <label class="form-label">Cat 1 - Título</label>
+                            <input type="text" id="feat-c1-title" class="input-box">
+                        </div>
+                        <div>
+                            <label class="form-label">Cat 1 - URL Imagen</label>
+                            <input type="text" id="feat-c1-img" class="input-box">
+                        </div>
+                        
+                        <!-- Cat 2 -->
+                        <div>
+                            <label class="form-label">Cat 2 - Título</label>
+                            <input type="text" id="feat-c2-title" class="input-box">
+                        </div>
+                        <div>
+                            <label class="form-label">Cat 2 - URL Imagen</label>
+                            <input type="text" id="feat-c2-img" class="input-box">
+                        </div>
+
+                        <!-- Cat 3 -->
+                        <div>
+                            <label class="form-label">Cat 3 - Título</label>
+                            <input type="text" id="feat-c3-title" class="input-box">
+                        </div>
+                        <div>
+                            <label class="form-label">Cat 3 - URL Imagen</label>
+                            <input type="text" id="feat-c3-img" class="input-box">
+                        </div>
+
+                        <!-- Cat 4 -->
+                        <div>
+                            <label class="form-label">Cat 4 - Título</label>
+                            <input type="text" id="feat-c4-title" class="input-box">
+                        </div>
+                        <div>
+                            <label class="form-label">Cat 4 - URL Imagen</label>
+                            <input type="text" id="feat-c4-img" class="input-box">
+                        </div>
+
+                        <div class="md:col-span-2 flex justify-end mt-4">
+                            <button type="submit" class="btn btn--primary flex items-center gap-2">
+                                <span class="material-symbols-outlined text-[18px]">save</span>
+                                Guardar Lienzos
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Creative Process Editor -->
+                <div class="bg-[#1f1f1f] rounded-none p-6 shadow-sm border border-outline-variant/30 mb-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-none">architecture</span>
+                        <h3 class="text-headline-md text-xl font-display">El Proceso Creativo</h3>
+                    </div>
+                    <form id="process-form" class="grid grid-cols-1 gap-4">
+                        <div>
+                            <label class="form-label">Título de la Sección</label>
+                            <input type="text" id="proc-title" class="input-box" placeholder="Ej: El Proceso Creativo">
+                        </div>
+                        <div>
+                            <label class="form-label">Subtítulo</label>
+                            <textarea id="proc-subtitle" class="input-box" rows="2"></textarea>
+                        </div>
+
+                        <div class="p-4 bg-surface-container-low rounded-none">
+                            <label class="form-label">Paso 1 - Título</label>
+                            <input type="text" id="proc-s1-title" class="input-box mb-2">
+                            <label class="form-label">Paso 1 - Descripción</label>
+                            <textarea id="proc-s1-desc" class="input-box" rows="2"></textarea>
+                        </div>
+
+                        <div class="p-4 bg-surface-container-low rounded-none">
+                            <label class="form-label">Paso 2 - Título</label>
+                            <input type="text" id="proc-s2-title" class="input-box mb-2">
+                            <label class="form-label">Paso 2 - Descripción</label>
+                            <textarea id="proc-s2-desc" class="input-box" rows="2"></textarea>
+                        </div>
+
+                        <div class="p-4 bg-surface-container-low rounded-none">
+                            <label class="form-label">Paso 3 - Título</label>
+                            <input type="text" id="proc-s3-title" class="input-box mb-2">
+                            <label class="form-label">Paso 3 - Descripción</label>
+                            <textarea id="proc-s3-desc" class="input-box" rows="2"></textarea>
+                        </div>
+
+                        <div class="flex justify-end mt-2">
+                            <button type="submit" class="btn btn--primary flex items-center gap-2">
+                                <span class="material-symbols-outlined text-[18px]">save</span>
+                                Guardar Proceso
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Testimonials Editor -->
+                <div class="bg-[#1f1f1f] rounded-none p-6 shadow-sm border border-outline-variant/30 mb-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-3">
+                            <span class="material-symbols-outlined text-primary bg-primary/10 p-2 rounded-none">reviews</span>
+                            <h3 class="text-headline-md text-xl font-display">Testimonios</h3>
+                        </div>
+                        <button id="add-testimonial-btn" class="btn btn--primary text-sm py-2 px-4 flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[16px]">add</span>
+                            Nuevo
+                        </button>
+                    </div>
+
+                    <!-- Add Testimonial Form (hidden by default) -->
+                    <div id="testimonial-form-container" class="hidden bg-surface-container-low rounded-none p-4 mb-6 border border-outline-variant/20">
+                        <form id="testimonial-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="md:col-span-2">
+                                <label class="form-label">Texto del Testimonio</label>
+                                <textarea id="t-text" class="input-box" rows="2" required placeholder="Lo que dijo el cliente..."></textarea>
+                            </div>
+                            <div>
+                                <label class="form-label">Nombre</label>
+                                <input type="text" id="t-name" class="input-box" required placeholder="Carlos Pérez">
+                            </div>
+                            <div>
+                                <label class="form-label">Rol / Profesión</label>
+                                <input type="text" id="t-role" class="input-box" required placeholder="Emprendedor">
+                            </div>
+                            <div>
+                                <label class="form-label">Inicial (1 letra)</label>
+                                <input type="text" id="t-initial" class="input-box" maxlength="1" required placeholder="C">
+                            </div>
+                            <div>
+                                <label class="form-label">Estrellas (1-5)</label>
+                                <input type="number" id="t-stars" class="input-box" min="1" max="5" value="5" required>
+                            </div>
+                            <div class="md:col-span-2 flex justify-end gap-2">
+                                <button type="button" id="cancel-testimonial-btn" class="btn btn--ghost">Cancelar</button>
+                                <button type="submit" class="btn btn--primary">Guardar Testimonio</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Testimonials List -->
+                    <div id="testimonials-list" class="flex flex-col gap-4 mb-8">
+                        <!-- JS injected -->
+                    </div>
+
+                    <!-- Pending Testimonials Section -->
+                    <div class="border-t border-outline-variant/30 pt-6">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="material-symbols-outlined text-[#FF9800] bg-[#FF9800]/10 p-2 rounded-none">pending_actions</span>
+                            <h4 class="text-title-md font-display">Pendientes de Aprobación</h4>
+                        </div>
+                        <div id="pending-testimonials-list" class="flex flex-col gap-4">
+                            <!-- JS injected -->
+                            <p class="text-secondary text-center py-6 text-sm">Cargando...</p>
+                        </div>
+                    </div>
+                </div>
+            </div> <!-- End homepage-section -->
+
+        </main>
+    </div>
+
+    <script>
+        // ── ADMIN PANEL LOGIC ──
+        const originalFetch = window.fetch;
+        window.fetch = async function() {
+            const res = await originalFetch.apply(this, arguments);
+            if (res.status === 401 || res.status === 403) {
+                if (typeof arguments[0] === 'string' && !arguments[0].includes('/api/login')) {
+                    alert('Tu sesión ha expirado por inactividad. Por seguridad, vuelve a iniciar sesión.');
+                    localStorage.removeItem('panda_token');
+                    window.location.reload();
+                    return new Promise(() => {}); // Halt execution silently
+                }
+            }
+            return res;
+        };
+        const loginView = document.getElementById('login-view');
+        const dashboardView = document.getElementById('dashboard-view');
+        const loginForm = document.getElementById('login-form');
+        const loginError = document.getElementById('login-error');
+        const logoutBtn = document.getElementById('logout-btn');
+        
+        const addProductBtn = document.getElementById('add-product-btn');
+        const cancelAddBtn = document.getElementById('cancel-add-btn');
+        const productFormContainer = document.getElementById('product-form-container');
+        const addProductForm = document.getElementById('add-product-form');
+        const tableBody = document.getElementById('products-table-body');
+
+        function checkAuth() {
+            const token = localStorage.getItem('panda_token');
+            if (token) {
+                loginView.classList.add('hidden');
+                dashboardView.classList.remove('hidden');
+                loadCategories();
+                loadProducts();
+                loadOrders();
+                loadDashboard();
+            } else {
+                loginView.classList.remove('hidden');
+                dashboardView.classList.add('hidden');
+            }
+        }
+
+        const navItems = {
+            'nav-dashboard': 'dashboard-section',
+            'nav-homepage': 'homepage-section',
+            'nav-products': 'products-section',
+            'nav-categories': 'categories-section',
+            'nav-orders': 'orders-section',
+            'nav-coupons': 'coupons-section',
+            'nav-portfolio': 'portfolio-section'
+        };
+
+        function switchSection(activeNavId) {
+            Object.entries(navItems).forEach(([navId, sectionId]) => {
+                const nav = document.getElementById(navId);
+                const section = document.getElementById(sectionId);
+                if (nav) {
+                    nav.classList.remove('bg-[#1f1f1f]/10', 'text-white');
+                    nav.classList.add('hover:bg-[#1f1f1f]/5', 'text-white/70');
+                }
+                if (section) section.classList.add('hidden');
+            });
+
+            const activeNav = document.getElementById(activeNavId);
+            const activeSection = document.getElementById(navItems[activeNavId]);
+            if (activeNav) {
+                activeNav.classList.add('bg-[#1f1f1f]/10', 'text-white');
+                activeNav.classList.remove('hover:bg-[#1f1f1f]/5', 'text-white/70');
+            }
+            if (activeSection) activeSection.classList.remove('hidden');
+
+            if (activeNavId === 'nav-dashboard') loadDashboard();
+            if (activeNavId === 'nav-orders') loadOrders();
+            if (activeNavId === 'nav-homepage') { loadHomepageData(); loadSeoData(); }
+            if (activeNavId === 'nav-categories') loadCategories();
+            if (activeNavId === 'nav-coupons') loadCoupons();
+            if (activeNavId === 'nav-portfolio') loadPortfolio();
+        }
+
+        Object.keys(navItems).forEach(navId => {
+            const el = document.getElementById(navId);
+            if (el) {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    switchSection(navId);
+                });
+            }
+        });
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const u = document.getElementById('username').value;
+            const p = document.getElementById('password').value;
+
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: u, password: p })
+                });
+                const data = await res.json();
+                
+                if (data.success) {
+                    localStorage.setItem('panda_token', data.token);
+                    loginError.classList.add('hidden');
+                    checkAuth();
+                } else {
+                    loginError.classList.remove('hidden');
+                }
+            } catch (err) {
+                console.error(err);
+                loginError.classList.remove('hidden');
+            }
+        });
+
+        logoutBtn.addEventListener('click', () => {
+            localStorage.removeItem('panda_token');
+            checkAuth();
+        });
+
+        addProductBtn.addEventListener('click', () => {
+            document.getElementById('form-title').textContent = 'Añadir Producto';
+            document.getElementById('p-id').value = '';
+            addProductForm.reset();
+            productFormContainer.classList.remove('hidden');
+            addProductBtn.classList.add('hidden');
+        });
+        cancelAddBtn.addEventListener('click', () => {
+            productFormContainer.classList.add('hidden');
+            addProductBtn.classList.remove('hidden');
+            addProductForm.reset();
+            document.getElementById('p-id').value = '';
+        });
+
+        let allProducts = [];
+
+        async function loadProducts() {
+            try {
+                const res = await fetch('/api/products', { cache: 'no-store' });
+                const products = await res.json();
+                allProducts = products; 
+                
+                tableBody.innerHTML = '';
+                products.forEach(p => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'border-b border-outline-variant/30 hover:bg-surface/50';
+                    tr.innerHTML = `
+                        <td class="p-4"><img src="${p.image}" class="w-12 h-12 object-cover rounded-none border border-outline-variant/30 "></td>
+                        <td class="p-4 font-body-md text-primary font-medium">${p.name}</td>
+                        <td class="p-4"><span class="chip chip--size bg-surface-container-low border-none">${p.category}</span></td>
+                        <td class="p-4"><span class="text-xs text-secondary font-label-mono uppercase">${p.colors && p.colors.length > 0 ? p.colors.join(', ') : 'N/A'}</span></td>
+                        <td class="p-4 font-headline-md text-xl">$${p.price}</td>
+                        <td class="p-4">
+                            <button onclick="editProduct('${p.id}')" class="text-secondary hover:bg-secondary-fixed p-2 rounded-none transition-colors mr-1" title="Editar">
+                                <span class="material-symbols-outlined">edit</span>
+                            </button>
+                            <button onclick="deleteProduct('${p.id}')" class="text-error hover:bg-error-container p-2 rounded-none transition-colors" title="Eliminar">
+                                <span class="material-symbols-outlined">delete</span>
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+            } catch (err) {
+                console.error('Error loading products', err);
+            }
+        }
+
+        window.editProduct = function(id) {
+            const p = allProducts.find(prod => prod.id === id);
+            if (!p) return;
+
+            document.getElementById('p-id').value = p.id;
+            document.getElementById('p-name').value = p.name;
+            document.getElementById('p-category').value = p.category;
+            document.getElementById('p-price').value = p.price;
+            document.getElementById('p-badge').value = p.badge || '';
+            document.getElementById('p-colors').value = p.colors ? p.colors.join(', ') : '';
+            document.getElementById('p-desc').value = p.description;
+            
+            document.getElementById('form-title').textContent = 'Editar Producto';
+            productFormContainer.classList.remove('hidden');
+            addProductBtn.classList.add('hidden');
+            productFormContainer.scrollIntoView({ behavior: 'smooth' });
+        };
+
+        addProductForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const token = localStorage.getItem('panda_token');
+            const formData = new FormData();
+            
+            const pId = document.getElementById('p-id').value;
+            
+            formData.append('name', document.getElementById('p-name').value);
+            formData.append('category', document.getElementById('p-category').value);
+            formData.append('price', document.getElementById('p-price').value);
+            formData.append('badge', document.getElementById('p-badge').value);
+            formData.append('description', document.getElementById('p-desc').value);
+            formData.append('colors', document.getElementById('p-colors').value);
+            
+            const imageFile1 = document.getElementById('p-image-1').files[0];
+            const imageFile2 = document.getElementById('p-image-2').files[0];
+            const imageFile3 = document.getElementById('p-image-3').files[0];
+            
+            if (imageFile1) formData.append('image1', imageFile1);
+            if (imageFile2) formData.append('image2', imageFile2);
+            if (imageFile3) formData.append('image3', imageFile3);
+
+            try {
+                const url = pId ? `/api/products/${pId}` : '/api/products';
+                const method = pId ? 'PUT' : 'POST';
+
+                const res = await fetch(url, {
+                    method: method,
+                    headers: { 'Authorization': 'Bearer ' + token },
+                    body: formData
+                });
+                const data = await res.json();
+                if (data.success) {
+                    addProductForm.reset();
+                    document.getElementById('p-id').value = '';
+                    productFormContainer.classList.add('hidden');
+                    addProductBtn.classList.remove('hidden');
+                    loadProducts();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Hubo un error al guardar');
+            }
+        });
+
+        window.deleteProduct = async function(id) {
+            if(!confirm('¿Seguro que deseas eliminar este producto?')) return;
+            const token = localStorage.getItem('panda_token');
+            try {
+                const res = await fetch('/api/products/' + id, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    loadProducts();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        };
+
+        // --- DASHBOARD LOGIC ---
+        async function loadDashboard() {
+            const token = localStorage.getItem('panda_token');
+            try {
+                const [ordersRes, productsRes] = await Promise.all([
+                    fetch('/api/orders', { headers: { 'Authorization': 'Bearer ' + token }, cache: 'no-store' }),
+                    fetch('/api/products', { cache: 'no-store' })
+                ]);
+                const orders = await ordersRes.json();
+                const products = await productsRes.json();
+                
+                let revenue = 0;
+                let pending = 0;
+                
+                orders.forEach(o => {
+                    if(o.status === 'Completado' && o.details && o.details.total) revenue += parseFloat(o.details.total);
+                    if(o.status === 'Pendiente') pending++;
+                });
+                
+                document.getElementById('dash-revenue').innerText = '$' + revenue.toFixed(2);
+                document.getElementById('dash-pending').innerText = pending;
+                document.getElementById('dash-products').innerText = products.length;
+            } catch (err) {
+                console.error('Error loading dashboard', err);
+            }
+        }
+
+        // --- CATEGORIES LOGIC ---
+        async function loadCategories() {
+            try {
+                const res = await fetch('/api/categories');
+                const categories = await res.json();
+                const list = document.getElementById('categories-list');
+                const pCatSelect = document.getElementById('p-category');
+                
+                list.innerHTML = '';
+                pCatSelect.innerHTML = '';
+                
+                categories.forEach(c => {
+                    list.innerHTML += `
+                        <div class="flex items-center gap-2 bg-surface-container-low px-4 py-2 rounded-none border border-outline-variant/30">
+                            <span class="font-label-mono text-primary">${c}</span>
+                            <button onclick="deleteCategory('${c}')" class="text-secondary hover:text-error transition-colors"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+                        </div>
+                    `;
+                    const opt = document.createElement('option');
+                    opt.value = c;
+                    opt.innerText = c;
+                    pCatSelect.appendChild(opt);
+                });
+            } catch(e) { console.error(e); }
+        }
+        
+        document.getElementById('add-category-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const val = document.getElementById('new-category-name').value.trim();
+            if(!val) return;
+            const token = localStorage.getItem('panda_token');
+            try {
+                await fetch('/api/categories', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({ category: val })
+                });
+                document.getElementById('new-category-name').value = '';
+                loadCategories();
+            } catch(err) { console.error(err); }
+        });
+        
+        window.deleteCategory = async (name) => {
+            if(!confirm('¿Eliminar categoría ' + name + '?')) return;
+            const token = localStorage.getItem('panda_token');
+            try {
+                await fetch('/api/categories/' + encodeURIComponent(name), {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                loadCategories();
+            } catch(err) { console.error(err); }
+        };
+
+        // --- COUPONS LOGIC ---
+        async function loadCoupons() {
+            const token = localStorage.getItem('panda_token');
+            try {
+                const res = await fetch('/api/coupons', { headers: { 'Authorization': 'Bearer ' + token } });
+                const coupons = await res.json();
+                const list = document.getElementById('coupons-list');
+                list.innerHTML = coupons.length ? '' : '<p class="text-secondary text-sm">No hay cupones activos</p>';
+                
+                coupons.forEach(c => {
+                    list.innerHTML += `
+                        <div class="flex justify-between items-center bg-surface-container-lowest p-3 rounded-none border border-outline-variant/30">
+                            <div>
+                                <span class="font-bold text-primary">${c.code}</span>
+                                <span class="text-sm text-secondary ml-2">Descuento: ${(c.discount * 100).toFixed(0)}%</span>
+                            </div>
+                            <button onclick="deleteCoupon('${c.id}')" class="text-error hover:bg-error-container p-2 rounded-none transition-colors"><span class="material-symbols-outlined">delete</span></button>
+                        </div>
+                    `;
+                });
+            } catch(e) { console.error(e); }
+        }
+        
+        document.getElementById('add-coupon-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const token = localStorage.getItem('panda_token');
+            try {
+                await fetch('/api/coupons', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({
+                        code: document.getElementById('c-code').value,
+                        discount: (parseFloat(document.getElementById('c-discount').value) / 100).toString()
+                    })
+                });
+                document.getElementById('add-coupon-form').reset();
+                loadCoupons();
+            } catch(err) { console.error(err); }
+        });
+        
+        window.deleteCoupon = async (id) => {
+            if(!confirm('¿Eliminar este cupón?')) return;
+            const token = localStorage.getItem('panda_token');
+            try {
+                await fetch('/api/coupons/' + id, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                loadCoupons();
+            } catch(err) { console.error(err); }
+        };
+
+        // --- SEO LOGIC ---
+        async function loadSeoData() {
+            try {
+                const res = await fetch('/api/seo?t=' + Date.now());
+                const seo = await res.json();
+                document.getElementById('seo-title').value = seo.title || '';
+                document.getElementById('seo-desc').value = seo.description || '';
+            } catch(e) { console.error(e); }
+        }
+        
+        document.getElementById('seo-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const token = localStorage.getItem('panda_token');
+            try {
+                await fetch('/api/seo', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify({
+                        title: document.getElementById('seo-title').value,
+                        description: document.getElementById('seo-desc').value
+                    })
+                });
+                alert('SEO Guardado Exitosamente');
+            } catch(err) { console.error(err); }
+        });
+
+        // --- PORTFOLIO LOGIC ---
+        const portfolioFormContainer = document.getElementById('portfolio-form-container');
+        document.getElementById('add-portfolio-btn').addEventListener('click', () => {
+            document.getElementById('add-portfolio-form').reset();
+            portfolioFormContainer.classList.remove('hidden');
+        });
+        document.getElementById('cancel-portfolio-btn').addEventListener('click', () => {
+            portfolioFormContainer.classList.add('hidden');
+        });
+        
+        async function loadPortfolio() {
+            try {
+                const res = await fetch('/api/portfolio');
+                const portfolio = await res.json();
+                const tbody = document.getElementById('portfolio-table-body');
+                tbody.innerHTML = portfolio.length ? '' : '<tr><td colspan="3" class="p-4 text-center">No hay proyectos</td></tr>';
+                
+                portfolio.forEach(p => {
+                    tbody.innerHTML += `
+                        <tr class="border-b border-outline-variant/30 hover:bg-surface/50">
+                            <td class="p-4"><img src="${p.image}" class="w-16 h-16 object-cover rounded-none "></td>
+                            <td class="p-4">
+                                <span class="font-bold text-primary">${p.title}</span><br>
+                                <span class="text-xs bg-surface-container-high px-2 py-1 rounded-none text-secondary">${p.tag}</span>
+                            </td>
+                            <td class="p-4">
+                                <button onclick="deletePortfolio('${p.id}')" class="text-error hover:bg-error-container p-2 rounded-none transition-colors"><span class="material-symbols-outlined">delete</span></button>
+                            </td>
+                        </tr>
+                    `;
+                });
+            } catch(e) { console.error(e); }
+        }
+        
+        document.getElementById('add-portfolio-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const token = localStorage.getItem('panda_token');
+            const fileInput = document.getElementById('port-image');
+            const title = document.getElementById('port-title').value;
+            const desc = document.getElementById('port-desc').value;
+            const tag = document.getElementById('port-tag').value;
+            
+            try {
+                const formData = new FormData();
+                formData.append('image', fileInput.files[0]);
+                const imgRes = await fetch('/api/homepage/image', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token },
+                    body: formData
+                });
+                const imgData = await imgRes.json();
+                
+                if(imgData.success) {
+                    await fetch('/api/portfolio', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                        body: JSON.stringify({ image: imgData.imageUrl, title, desc, tag })
+                    });
+                    portfolioFormContainer.classList.add('hidden');
+                    loadPortfolio();
+                }
+            } catch(err) { console.error(err); }
+        });
+        
+        window.deletePortfolio = async (id) => {
+            if(!confirm('¿Eliminar proyecto del portafolio?')) return;
+            const token = localStorage.getItem('panda_token');
+            try {
+                await fetch('/api/portfolio/' + id, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                loadPortfolio();
+            } catch(err) { console.error(err); }
+        };
+
+        // --- ORDERS LOGIC ---
+        const ordersTableBody = document.getElementById('orders-table-body');
+
+        async function loadOrders(showFeedback = false) {
+            const token = localStorage.getItem('panda_token');
+            try {
+                const res = await fetch('/api/orders', {
+                    headers: { 'Authorization': 'Bearer ' + token },
+                    cache: 'no-store'
+                });
+                const orders = await res.json();
+                
+                ordersTableBody.innerHTML = '';
+                if(orders.length === 0) {
+                    ordersTableBody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-secondary">No hay pedidos pendientes</td></tr>';
+                    return;
+                }
+
+                orders.sort((a,b) => new Date(b.date) - new Date(a.date)).forEach(o => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'border-b border-outline-variant/30 hover:bg-surface/50';
+                    const dateStr = new Date(o.date).toLocaleDateString();
+                    
+                    let statusClass = 'bg-surface-container-low';
+                    if(o.status === 'Completado') statusClass = 'bg-[#25D366]/20 text-[#004f24]';
+                    if(o.status === 'Cancelado') statusClass = 'bg-error-container text-error';
+
+                    const details = o.details || {};
+                    let summary = '';
+                    if (details.type === 'cart_order') {
+                        summary = details.items.map(i => `<b>${i.quantity}x ${i.name}</b> <span class="text-xs text-secondary">(${i.size})</span>`).join('<br>');
+                    } else {
+                        summary = `<b>${details.quantity || 1}x ${details.typeName || 'Producto'}</b> (${details.size || 'N/A'}, ${details.colorName || 'N/A'})<br><span class="text-xs text-secondary">${details.text || 'Sin diseño extra'}</span>`;
+                    }
+
+                    tr.innerHTML = `
+                        <td class="p-4"><span class="font-bold text-primary">${o.id}</span><br><span class="text-xs text-secondary">${dateStr}</span></td>
+                        <td class="p-4 text-body-md text-primary">${summary}</td>
+                        <td class="p-4 font-headline-md text-xl">$${details.total || '0.00'}</td>
+                        <td class="p-4"><span class="chip chip--size border-none ${statusClass}">${o.status}</span></td>
+                        <td class="p-4 flex gap-2">
+                            ${o.status === 'Pendiente' ? `<button onclick="updateOrderStatus('${o.id}', 'Completado')" class="text-secondary hover:bg-secondary-fixed p-2 rounded-none transition-colors" title="Marcar Completado"><span class="material-symbols-outlined">check_circle</span></button>` : ''}
+                            ${o.status === 'Pendiente' ? `<button onclick="updateOrderStatus('${o.id}', 'Cancelado')" class="text-error hover:bg-error-container p-2 rounded-none transition-colors" title="Cancelar"><span class="material-symbols-outlined">cancel</span></button>` : ''}
+                        </td>
+                    `;
+                    ordersTableBody.appendChild(tr);
+                });
+                
+                if (showFeedback) {
+                    const btn = document.getElementById('btn-actualizar-pedidos');
+                    if (btn) {
+                        const originalText = btn.innerHTML;
+                        btn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">refresh</span> Actualizado';
+                        setTimeout(() => btn.innerHTML = originalText, 1500);
+                    }
+                }
+            } catch (err) {
+                console.error('Error loading orders', err);
+            }
+        }
+
+        window.updateOrderStatus = async function(id, status) {
+            if(!confirm(`¿Marcar pedido como ${status}?`)) return;
+            const token = localStorage.getItem('panda_token');
+            try {
+                const res = await fetch(`/api/orders/${id}/status`, {
+                    method: 'PUT',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + token 
+                    },
+                    body: JSON.stringify({ status })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    loadOrders();
+                    loadDashboard(); // Also update the dashboard counts
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        };
+
+        checkAuth();
+
+        // ── HOMEPAGE EDITOR LOGIC ──
+        let homepageData = {};
+
+        async function loadHomepageData() {
+            try {
+                const res = await fetch('/api/homepage?t=' + Date.now());
+                homepageData = await res.json();
+
+                if (homepageData.hero) {
+                    document.getElementById('hero-title').value = homepageData.hero.title || '';
+                    document.getElementById('hero-subtitle').value = homepageData.hero.subtitle || '';
+                    document.getElementById('hero-cta-text').value = homepageData.hero.ctaText || '';
+                    document.getElementById('hero-cta-url').value = homepageData.hero.ctaUrl || '';
+                }
+
+                if (homepageData.socialCta) {
+                    document.getElementById('social-title').value = homepageData.socialCta.title || '';
+                    document.getElementById('social-subtitle').value = homepageData.socialCta.subtitle || '';
+                    document.getElementById('social-handle').value = homepageData.socialCta.instagramHandle || '';
+                    document.getElementById('social-url').value = homepageData.socialCta.instagramUrl || '';
+                }
+
+                if (homepageData.featuredCategories) {
+                    document.getElementById('feat-title').value = homepageData.featuredCategories.title || '';
+                    const cats = homepageData.featuredCategories.categories || [];
+                    if(cats[0]) { document.getElementById('feat-c1-title').value = cats[0].title; document.getElementById('feat-c1-img').value = cats[0].image; }
+                    if(cats[1]) { document.getElementById('feat-c2-title').value = cats[1].title; document.getElementById('feat-c2-img').value = cats[1].image; }
+                    if(cats[2]) { document.getElementById('feat-c3-title').value = cats[2].title; document.getElementById('feat-c3-img').value = cats[2].image; }
+                    if(cats[3]) { document.getElementById('feat-c4-title').value = cats[3].title; document.getElementById('feat-c4-img').value = cats[3].image; }
+                }
+
+                if (homepageData.creativeProcess) {
+                    document.getElementById('proc-title').value = homepageData.creativeProcess.title || '';
+                    document.getElementById('proc-subtitle').value = homepageData.creativeProcess.subtitle || '';
+                    const steps = homepageData.creativeProcess.steps || [];
+                    if(steps[0]) { document.getElementById('proc-s1-title').value = steps[0].title; document.getElementById('proc-s1-desc').value = steps[0].description; }
+                    if(steps[1]) { document.getElementById('proc-s2-title').value = steps[1].title; document.getElementById('proc-s2-desc').value = steps[1].description; }
+                    if(steps[2]) { document.getElementById('proc-s3-title').value = steps[2].title; document.getElementById('proc-s3-desc').value = steps[2].description; }
+                }
+
+                renderTestimonials(homepageData.testimonials || []);
+                loadPendingTestimonials();
+            } catch (err) {
+                console.error('Error loading homepage data', err);
+            }
+        }
+
+        async function loadPendingTestimonials() {
+            try {
+                const token = localStorage.getItem('panda_token');
+                const res = await fetch('/api/testimonials/pending', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const pending = await res.json();
+                renderPendingTestimonials(pending);
+            } catch (err) {
+                console.error('Error loading pending testimonials', err);
+            }
+        }
+
+        function renderPendingTestimonials(pending) {
+            const list = document.getElementById('pending-testimonials-list');
+            if (!pending || pending.length === 0) {
+                list.innerHTML = '<p class="text-secondary text-center py-6 text-sm italic">No hay reseñas pendientes.</p>';
+                return;
+            }
+            list.innerHTML = '';
+            pending.forEach(t => {
+                const starsHTML = Array(t.stars).fill('<span class="material-symbols-outlined text-[14px]">star</span>').join('');
+                list.innerHTML += `
+                    <div class="bg-surface-container p-4 rounded-none flex items-center justify-between border-l-4 border-[#FF9800]">
+                        <div>
+                            <p class="font-bold text-on-surface">${t.name} <span class="text-sm font-normal text-secondary">(${t.role})</span></p>
+                            <p class="text-sm text-primary mb-1">${starsHTML}</p>
+                            <p class="text-sm text-secondary truncate max-w-md">"${t.text}"</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button onclick="approveTestimonial('${t.id}')" class="btn btn--primary !p-2 !bg-[#4CAF50] hover:!bg-[#45a049] border-none" title="Aprobar">
+                                <span class="material-symbols-outlined text-[18px]">check</span>
+                            </button>
+                            <button onclick="rejectTestimonial('${t.id}')" class="btn btn--primary !p-2 !bg-error hover:!bg-error/80 border-none" title="Rechazar">
+                                <span class="material-symbols-outlined text-[18px]">close</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        window.approveTestimonial = async function(id) {
+            if (!confirm('¿Aprobar esta reseña para que se muestre en la página principal?')) return;
+            const token = localStorage.getItem('panda_token');
+            try {
+                const res = await fetch(`/api/testimonials/pending/${id}/approve`, {
+                    method: 'PUT',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                if (res.ok) {
+                    loadHomepageData();
+                } else {
+                    alert('Error al aprobar la reseña');
+                }
+            } catch (e) { console.error(e); }
+        };
+
+        window.rejectTestimonial = async function(id) {
+            if (!confirm('¿Rechazar y eliminar permanentemente esta reseña?')) return;
+            const token = localStorage.getItem('panda_token');
+            try {
+                const res = await fetch(`/api/testimonials/pending/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                if (res.ok) {
+                    loadPendingTestimonials();
+                } else {
+                    alert('Error al rechazar la reseña');
+                }
+            } catch (e) { console.error(e); }
+        };
+
+        function renderTestimonials(testimonials) {
+            const list = document.getElementById('testimonials-list');
+            if (testimonials.length === 0) {
+                list.innerHTML = '<p class="text-secondary text-center py-6">No hay testimonios aún. Haz clic en "Nuevo" para agregar uno.</p>';
+                return;
+            }
+            list.innerHTML = '';
+            testimonials.forEach(t => {
+                const stars = '★'.repeat(t.stars || 5) + '☆'.repeat(5 - (t.stars || 5));
+                const card = document.createElement('div');
+                card.className = 'flex items-start gap-4 p-4 bg-surface-container-low rounded-none border border-outline-variant/20';
+                card.innerHTML = `
+                    <div class="w-10 h-10 rounded-none flex items-center justify-center text-white font-bold flex-shrink-0" style="background-color: ${t.color || '#000000'}">${t.initial || '?'}</div>
+                    <div class="flex-1">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-bold text-primary text-sm">${t.name}</h4>
+                                <p class="text-xs text-secondary">${t.role}</p>
+                            </div>
+                            <span class="text-[#FFD700] text-sm">${stars}</span>
+                        </div>
+                        <p class="text-sm text-on-surface mt-2 italic">"${t.text}"</p>
+                    </div>
+                    <button onclick="deleteTestimonial('${t.id}')" class="text-error hover:bg-error-container p-1 rounded-none transition-colors flex-shrink-0" title="Eliminar">
+                        <span class="material-symbols-outlined text-[18px]">delete</span>
+                    </button>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        window.deleteTestimonial = async function(id) {
+            if(!confirm('¿Seguro que deseas eliminar este testimonio?')) return;
+            const token = localStorage.getItem('panda_token');
+            try {
+                const res = await fetch('/api/homepage/testimonials/' + id, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    loadHomepageData();
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        };
+
+        document.getElementById('hero-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const token = localStorage.getItem('panda_token');
+            const hero = {
+                title: document.getElementById('hero-title').value,
+                subtitle: document.getElementById('hero-subtitle').value,
+                ctaText: document.getElementById('hero-cta-text').value,
+                ctaUrl: document.getElementById('hero-cta-url').value
+            };
+            
+            const imageInput = document.getElementById('hero-image');
+            if (imageInput.files.length > 0) {
+                const formData = new FormData();
+                formData.append('image', imageInput.files[0]);
+                try {
+                    const imgRes = await fetch('/api/homepage/image', {
+                        method: 'POST',
+                        headers: { 'Authorization': 'Bearer ' + token },
+                        body: formData
+                    });
+                    const imgData = await imgRes.json();
+                    if (imgData.success) {
+                        hero.imageUrl = imgData.imageUrl;
+                    }
+                } catch (err) {
+                    console.error('Error uploading hero image', err);
+                }
+            }
+
+            try {
+                const res = await fetch('/api/homepage/hero', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify(hero)
+                });
+                const data = await res.json();
+                if (data.success) alert('✅ Hero guardado exitosamente');
+            } catch (err) {
+                console.error(err);
+                alert('Error al guardar');
+            }
+        });
+
+        document.getElementById('social-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const token = localStorage.getItem('panda_token');
+            const socialCta = {
+                title: document.getElementById('social-title').value,
+                subtitle: document.getElementById('social-subtitle').value,
+                instagramHandle: document.getElementById('social-handle').value,
+                instagramUrl: document.getElementById('social-url').value
+            };
+
+            const imageInput = document.getElementById('social-carousel-images');
+            if (imageInput.files.length > 0) {
+                const formData = new FormData();
+                for (let i = 0; i < imageInput.files.length; i++) {
+                    formData.append('images', imageInput.files[i]);
+                }
+                try {
+                    const imgRes = await fetch('/api/homepage/social-images', {
+                        method: 'POST',
+                        headers: { 'Authorization': 'Bearer ' + token },
+                        body: formData
+                    });
+                    const imgData = await imgRes.json();
+                    if (imgData.success) {
+                        socialCta.carouselImages = imgData.imageUrls;
+                    }
+                } catch (err) {
+                    console.error('Error uploading social images', err);
+                }
+            } else {
+                // Preserve existing if none uploaded
+                socialCta.carouselImages = homepageData.socialCta?.carouselImages || [];
+            }
+
+            try {
+                const res = await fetch('/api/homepage/social', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify(socialCta)
+                });
+                const data = await res.json();
+                if (data.success) alert('✅ Sección Social guardada exitosamente');
+            } catch (err) {
+                console.error(err);
+                alert('Error al guardar');
+            }
+        });
+
+        document.getElementById('featured-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const token = localStorage.getItem('panda_token');
+            const featuredCategories = {
+                title: document.getElementById('feat-title').value,
+                categories: [
+                    { title: document.getElementById('feat-c1-title').value, image: document.getElementById('feat-c1-img').value, link: "tienda.html?cat=" + document.getElementById('feat-c1-title').value },
+                    { title: document.getElementById('feat-c2-title').value, image: document.getElementById('feat-c2-img').value, link: "tienda.html?cat=" + document.getElementById('feat-c2-title').value },
+                    { title: document.getElementById('feat-c3-title').value, image: document.getElementById('feat-c3-img').value, link: "tienda.html?cat=" + document.getElementById('feat-c3-title').value },
+                    { title: document.getElementById('feat-c4-title').value, image: document.getElementById('feat-c4-img').value, link: "tienda.html?cat=" + document.getElementById('feat-c4-title').value }
+                ]
+            };
+
+            try {
+                const res = await fetch('/api/homepage/featured', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify(featuredCategories)
+                });
+                const data = await res.json();
+                if (data.success) alert('✅ Lienzos Destacados guardados exitosamente');
+            } catch (err) {
+                console.error(err);
+                alert('Error al guardar');
+            }
+        });
+
+        document.getElementById('process-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const token = localStorage.getItem('panda_token');
+            const creativeProcess = {
+                title: document.getElementById('proc-title').value,
+                subtitle: document.getElementById('proc-subtitle').value,
+                steps: [
+                    { title: document.getElementById('proc-s1-title').value, description: document.getElementById('proc-s1-desc').value },
+                    { title: document.getElementById('proc-s2-title').value, description: document.getElementById('proc-s2-desc').value },
+                    { title: document.getElementById('proc-s3-title').value, description: document.getElementById('proc-s3-desc').value }
+                ]
+            };
+
+            try {
+                const res = await fetch('/api/homepage/process', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify(creativeProcess)
+                });
+                const data = await res.json();
+                if (data.success) alert('✅ Proceso Creativo guardado exitosamente');
+            } catch (err) {
+                console.error(err);
+                alert('Error al guardar');
+            }
+        });
+
+        document.getElementById('add-testimonial-btn').addEventListener('click', () => {
+            document.getElementById('testimonial-form-container').classList.remove('hidden');
+        });
+        document.getElementById('cancel-testimonial-btn').addEventListener('click', () => {
+            document.getElementById('testimonial-form-container').classList.add('hidden');
+            document.getElementById('testimonial-form').reset();
+        });
+
+        document.getElementById('testimonial-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const token = localStorage.getItem('panda_token');
+            const testimonial = {
+                text: document.getElementById('t-text').value,
+                name: document.getElementById('t-name').value,
+                role: document.getElementById('t-role').value,
+                initial: document.getElementById('t-initial').value,
+                stars: parseInt(document.getElementById('t-stars').value),
+                color: ['#00897B', '#000000', '#00E5FF', '#E91E63', '#FF9800'][Math.floor(Math.random() * 5)]
+            };
+            try {
+                const res = await fetch('/api/homepage/testimonials', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+                    body: JSON.stringify(testimonial)
+                });
+                const data = await res.json();
+                if (data.success) {
+                    document.getElementById('testimonial-form').reset();
+                    document.getElementById('testimonial-form-container').classList.add('hidden');
+                    loadHomepageData();
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Error al guardar testimonio');
+            }
+        });
+
+        window.deleteTestimonial = async function(id) {
+            if (!confirm('¿Eliminar este testimonio?')) return;
+            const token = localStorage.getItem('panda_token');
+            try {
+                const res = await fetch(`/api/homepage/testimonials/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await res.json();
+                if (data.success) loadHomepageData();
+            } catch (err) {
+                console.error(err);
+            }
+        };
+    </script>
+</body>
+</html>

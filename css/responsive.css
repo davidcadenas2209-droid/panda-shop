@@ -1,0 +1,77 @@
+/* ============================================
+   PANDA SHOP — Responsive
+   ============================================ */
+
+/* ── MOBILE (< 768px) ── */
+@media (max-width: 767px) {
+    .hide-mobile { display: none !important; }
+
+    .grid-categories { grid-template-columns: repeat(2, 1fr); gap: var(--space-md); }
+    .grid-products { grid-template-columns: 1fr; }
+    .grid-steps { grid-template-columns: 1fr; }
+    .grid-portfolio { grid-template-columns: 1fr; }
+    .grid-testimonials { grid-template-columns: 1fr; }
+    .grid-insta { grid-template-columns: repeat(2, 1fr); }
+    .grid-bento { grid-template-columns: 1fr; height: auto; }
+    .grid-contact-links { grid-template-columns: 1fr; }
+
+    .catalog-layout { flex-direction: column; }
+    .catalog-sidebar { width: 100%; }
+
+    .customizer-grid { grid-template-columns: 1fr; }
+    .mockup-panel { position: static; }
+
+    .contact-grid { grid-template-columns: 1fr; }
+
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-image { height: 350px; margin-top: var(--space-lg); }
+
+    .footer__grid { grid-template-columns: 1fr; }
+
+    .section-padding { padding-top: 48px; padding-bottom: 48px; }
+}
+
+/* ── TABLET (768px - 1023px) ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .hide-tablet { display: none !important; }
+
+    .grid-categories { grid-template-columns: repeat(2, 1fr); }
+    .grid-products { grid-template-columns: repeat(2, 1fr); }
+    .grid-portfolio { grid-template-columns: repeat(12, 1fr); }
+    .grid-bento { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); }
+
+    .customizer-grid { grid-template-columns: 1fr; }
+    .mockup-panel { position: static; }
+}
+
+/* ── DESKTOP (>= 768px) ── */
+@media (min-width: 768px) {
+    .hide-desktop { display: none !important; }
+
+    .grid-categories { grid-template-columns: repeat(4, 1fr); }
+    .grid-steps { grid-template-columns: repeat(3, 1fr); }
+    .grid-testimonials { grid-template-columns: repeat(3, 1fr); }
+    .grid-insta { grid-template-columns: repeat(4, 1fr); }
+    .grid-contact-links { grid-template-columns: repeat(2, 1fr); }
+
+    .section-padding { padding-top: 96px; padding-bottom: 96px; }
+}
+
+/* ── LARGE DESKTOP (>= 1024px) ── */
+@media (min-width: 1024px) {
+    .grid-products { grid-template-columns: repeat(3, 1fr); }
+    .grid-portfolio { grid-template-columns: repeat(12, 1fr); }
+    .grid-bento {
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        height: 700px;
+    }
+
+    .catalog-layout { flex-direction: row; }
+    .catalog-sidebar { width: 256px; flex-shrink: 0; }
+
+    .customizer-grid { grid-template-columns: 5fr 7fr; }
+    .mockup-panel { position: sticky; top: 100px; }
+
+    .contact-grid { grid-template-columns: 7fr 5fr; }
+}

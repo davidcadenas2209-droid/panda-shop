@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Panda Shop - Tienda</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#00e3fd",
+                    "on-background": "#1c1b1b",
+                    "inverse-surface": "#313030",
+                    "surface-tint": "#5e5e5e",
+                    "secondary-fixed-dim": "#00daf3",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#000000",
+                    "surface-container-highest": "#e5e2e1",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#1a1c1d",
+                    "background": "#fcf9f8",
+                    "surface-container-high": "#ebe7e7",
+                    "on-tertiary-fixed-variant": "#454749",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-low": "#f6f3f2",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#e5e2e1",
+                    "surface-bright": "#fcf9f8",
+                    "on-surface": "#1c1b1b",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#e2e2e2",
+                    "on-primary-container": "#848484",
+                    "surface": "#fcf9f8",
+                    "primary-fixed-dim": "#c6c6c6",
+                    "inverse-primary": "#c6c6c6",
+                    "on-tertiary-container": "#838486",
+                    "on-secondary-container": "#00616d",
+                    "on-secondary-fixed-variant": "#004f58",
+                    "tertiary-container": "#1a1c1d",
+                    "inverse-on-surface": "#f3f0ef",
+                    "outline": "#7e7576",
+                    "tertiary-fixed-dim": "#c6c6c8",
+                    "on-primary-fixed-variant": "#474747",
+                    "outline-variant": "#cfc4c5",
+                    "primary-container": "#1b1b1b",
+                    "on-surface-variant": "#4c4546",
+                    "tertiary-fixed": "#e2e2e4",
+                    "secondary-fixed": "#9cf0ff",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-dim": "#dcd9d9",
+                    "on-primary-fixed": "#1b1b1b",
+                    "secondary": "#006875",
+                    "surface-container": "#f0edec",
+                    "on-secondary-fixed": "#001f24",
+                    "primary": "#000000",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "16px",
+                    "unit": "8px",
+                    "stack-lg": "32px",
+                    "stack-sm": "8px",
+                    "margin-mobile": "20px",
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "container-max-width": "1280px"
+            },
+            "fontFamily": {
+                    "headline-sm": [
+                            "Montserrat"
+                    ],
+                    "display-lg": [
+                            "Montserrat"
+                    ],
+                    "caption": [
+                            "Inter"
+                    ],
+                    "display-lg-mobile": [
+                            "Montserrat"
+                    ],
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Montserrat"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "headline-sm": [
+                            "20px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "caption": [
+                            "12px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "display-lg-mobile": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "1",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.3",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #fcf9f8; /* background */
+            color: #1c1b1b; /* on-background */
+        }
+        
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+        
+        .glass-card {
+            background: rgba(245, 245, 247, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(224, 224, 224, 0.5);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+        }
+        
+        /* Custom Checkbox */
+        .custom-checkbox {
+            appearance: none;
+            background-color: #F5F5F7;
+            margin: 0;
+            font: inherit;
+            color: currentColor;
+            width: 1.15em;
+            height: 1.15em;
+            border: 1px solid #7e7576;
+            border-radius: 0.15em;
+            display: grid;
+            place-content: center;
+        }
+
+        .custom-checkbox::before {
+            content: "";
+            width: 0.65em;
+            height: 0.65em;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em white;
+            background-color: white;
+            transform-origin: center;
+            clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        }
+
+        .custom-checkbox:checked {
+            background-color: #00E5FF;
+            border-color: #00E5FF;
+        }
+
+        .custom-checkbox:checked::before {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="antialiased font-body-md text-body-md pt-24">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max-width mx-auto">
+<div class="flex items-center gap-stack-md">
+<img alt="Panda Shop Logo" class="h-10 w-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtEHIIWWhbPqj6EMUzNN5ZyBm99-kUXiMvgcRRRoAng3PkDB5LW3oLEN64606AZrFLaJiRpmWNhbKPhXhcg-qivE2K49kwT_TbqHRzh7qfsgCXi6KuSDHyx1nTppjjAruPeusxqfWyxUXOLPmrcnO-Jn4qJI8XXRy_MdcGmxggsmyQUwMeaIxRLa6RnV0nDtuovsc8mvyxX5XO4mMoIgcX977V289-Az4Fb0Ai_bg1TFDHbLeLTDbEp8kpQnkxtTu4UONB7uZ3unY"/>
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tighter">Panda Shop</span>
+</div>
+<div class="hidden md:flex items-center gap-gutter">
+<a class="text-secondary dark:text-secondary-fixed-dim font-bold border-b-2 border-secondary pb-1 text-label-md font-label-md hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all duration-200" href="#">Tienda</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors text-label-md font-label-md hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all duration-200" href="#">Portafolio</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors text-label-md font-label-md hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all duration-200" href="#">Personalizar</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors text-label-md font-label-md hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all duration-200" href="#">Contacto</a>
+</div>
+<div class="flex items-center gap-stack-sm">
+<!-- Search (on right per JSON) -->
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">search</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">shopping_cart</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">person</span>
+</button>
+<button class="hidden md:flex items-center gap-unit px-4 py-2 bg-[#00E5FF] text-tertiary font-label-md text-label-md rounded-lg shadow-sm hover:shadow-md transition-all">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+                    WhatsApp
+                </button>
+<!-- Mobile Menu Toggle -->
+<button class="md:hidden p-2 text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg flex flex-col md:flex-row gap-gutter">
+<!-- Sidebar Filters -->
+<aside class="w-full md:w-64 flex-shrink-0 space-y-stack-lg">
+<div class="glass-card rounded-xl p-stack-md">
+<h3 class="text-headline-sm font-headline-sm text-primary mb-stack-md border-b border-outline-variant/50 pb-2">Categorías</h3>
+<div class="space-y-stack-sm">
+<label class="flex items-center gap-unit cursor-pointer group">
+<input checked="" class="custom-checkbox" type="checkbox"/>
+<span class="text-body-md font-body-md text-on-surface-variant group-hover:text-primary transition-colors">Todos</span>
+</label>
+<label class="flex items-center gap-unit cursor-pointer group">
+<input class="custom-checkbox" type="checkbox"/>
+<span class="text-body-md font-body-md text-on-surface-variant group-hover:text-primary transition-colors">Camisetas</span>
+</label>
+<label class="flex items-center gap-unit cursor-pointer group">
+<input class="custom-checkbox" type="checkbox"/>
+<span class="text-body-md font-body-md text-on-surface-variant group-hover:text-primary transition-colors">Sudaderas</span>
+</label>
+<label class="flex items-center gap-unit cursor-pointer group">
+<input class="custom-checkbox" type="checkbox"/>
+<span class="text-body-md font-body-md text-on-surface-variant group-hover:text-primary transition-colors">Gorras</span>
+</label>
+<label class="flex items-center gap-unit cursor-pointer group">
+<input class="custom-checkbox" type="checkbox"/>
+<span class="text-body-md font-body-md text-on-surface-variant group-hover:text-primary transition-colors">Tazas</span>
+</label>
+</div>
+</div>
+<div class="glass-card rounded-xl p-stack-md">
+<h3 class="text-headline-sm font-headline-sm text-primary mb-stack-md border-b border-outline-variant/50 pb-2">Tallas</h3>
+<div class="flex flex-wrap gap-unit">
+<button class="px-3 py-1 rounded-full border border-outline text-label-md font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-colors bg-surface">XS</button>
+<button class="px-3 py-1 rounded-full border border-primary bg-[#00E5FF]/10 text-primary text-label-md font-label-md transition-colors">S</button>
+<button class="px-3 py-1 rounded-full border border-outline text-label-md font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-colors bg-surface">M</button>
+<button class="px-3 py-1 rounded-full border border-outline text-label-md font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-colors bg-surface">L</button>
+<button class="px-3 py-1 rounded-full border border-outline text-label-md font-label-md text-on-surface-variant hover:border-primary hover:text-primary transition-colors bg-surface">XL</button>
+</div>
+</div>
+<div class="glass-card rounded-xl p-stack-md">
+<h3 class="text-headline-sm font-headline-sm text-primary mb-stack-md border-b border-outline-variant/50 pb-2">Precio</h3>
+<div class="space-y-4">
+<input class="w-full accent-[#00E5FF]" max="1000" min="0" type="range" value="500"/>
+<div class="flex justify-between text-caption font-caption text-on-surface-variant">
+<span>$0</span>
+<span>$1000+</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Product Grid -->
+<div class="flex-1">
+<div class="mb-stack-lg flex justify-between items-end">
+<div>
+<h1 class="text-display-lg-mobile md:text-display-lg font-display-lg-mobile md:font-display-lg text-primary">Catálogo</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant mt-2">Encuentra el lienzo perfecto para tu estilo urbano.</p>
+</div>
+<div class="hidden md:flex items-center gap-unit text-label-md font-label-md text-on-surface-variant">
+                    Ordenar por: 
+                    <select class="bg-surface-container-low border-none rounded-md text-primary focus:ring-secondary-container">
+<option>Recomendados</option>
+<option>Más recientes</option>
+<option>Precio: Menor a Mayor</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Product Card 1 -->
+<div class="group flex flex-col bg-[#F5F5F7] rounded-xl overflow-hidden hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-all duration-300 border border-[#E0E0E0]/50 relative">
+<div class="absolute top-4 left-4 z-10">
+<span class="bg-[#00E5FF]/20 text-primary text-caption font-caption px-2 py-1 rounded-full backdrop-blur-sm">Nuevo</span>
+</div>
+<div class="aspect-[4/5] bg-surface-container w-full relative overflow-hidden">
+<img alt="Mockup of a premium, heavyweight white cotton t-shirt presented on a clean, modern hanger against a minimalist light grey studio background. The lighting is soft and diffused, highlighting the fabric's texture and creating a pristine, high-end streetwear aesthetic perfect for a digital marketplace." class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Mockup of a premium, heavyweight white cotton t-shirt presented on a clean, modern hanger against a minimalist light grey studio background. The lighting is soft and diffused, highlighting the fabric's texture and creating a pristine, high-end streetwear aesthetic perfect for a digital marketplace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSjZkZTzyo2ttAubUnS-8M5IY13MQ0kQ6YAIem-YQQxk8rIi858i66W0cbNGfqQgYG3A9B1vx2ZCCeltWOVBvczyw2Wvjr6dZjGg9-k_EdHpvMC1TTAvoxTpuSN8vL9e1-D8v3TCAInYQAyBD1pJlXVAmUhWnpYou-popwigrKhXS2Zh25iB2aPgla_ImSTRF3McEhb-QTnikiKnfUDbQrT06iLMtrHYhMbqNwBzHroTQ2tL1Dixs_dFXyPvW-0eJCI0NXEPLr5Sc"/>
+</div>
+<div class="p-stack-md flex-1 flex flex-col bg-surface">
+<div class="flex justify-between items-start mb-unit">
+<h3 class="text-headline-sm font-headline-sm text-primary line-clamp-1">Heavyweight Basic T-Shirt</h3>
+<span class="text-headline-sm font-headline-sm text-primary">$350</span>
+</div>
+<p class="text-caption font-caption text-on-surface-variant mb-stack-sm flex-1">Blanco - 100% Algodón</p>
+<button class="w-full py-2 border-2 border-tertiary text-tertiary font-label-md text-label-md rounded-lg hover:bg-tertiary hover:text-on-tertiary transition-colors flex items-center justify-center gap-unit mt-auto">
+<span class="material-symbols-outlined text-[18px]">brush</span>
+                            Personalizar
+                        </button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group flex flex-col bg-[#F5F5F7] rounded-xl overflow-hidden hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-all duration-300 border border-[#E0E0E0]/50">
+<div class="aspect-[4/5] bg-surface-container w-full relative overflow-hidden">
+<img alt="A high-quality lifestyle mockup of a classic black pullover hoodie worn by an anonymous model in a brightly lit, modern urban setting with clean concrete textures. The lighting is crisp, emphasizing deep black tones against soft, minimalist surroundings, conveying a premium streetwear vibe." class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A high-quality lifestyle mockup of a classic black pullover hoodie worn by an anonymous model in a brightly lit, modern urban setting with clean concrete textures. The lighting is crisp, emphasizing deep black tones against soft, minimalist surroundings, conveying a premium streetwear vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdU5WpAGvX2hivN93c9KRutD0PxR_IAFmyMwSycJHNntcHqh4txrtTesD_CKtHTnQFYUDzlgy92cuEzGns7KxQL-dCxDTD6tRddePsamyFsOoAx27MwtuM3vL8V_0ZesF6duoLcnErHw98i0qqa1be7OWg65KmiENiQQO8OIpzVh3-aZhc1-OQ4u5m6O_fZb5tsVD6_vEVF2CEvBwbXv-uKXo_6VfqR67MscomW_Lxb0F3uVAfc0oG-7_3FZCCRT8xzw8LRPB54g4"/>
+</div>
+<div class="p-stack-md flex-1 flex flex-col bg-surface">
+<div class="flex justify-between items-start mb-unit">
+<h3 class="text-headline-sm font-headline-sm text-primary line-clamp-1">Urban Essential Hoodie</h3>
+<span class="text-headline-sm font-headline-sm text-primary">$750</span>
+</div>
+<p class="text-caption font-caption text-on-surface-variant mb-stack-sm flex-1">Negro - Interior afelpado</p>
+<button class="w-full py-2 border-2 border-tertiary text-tertiary font-label-md text-label-md rounded-lg hover:bg-tertiary hover:text-on-tertiary transition-colors flex items-center justify-center gap-unit mt-auto">
+<span class="material-symbols-outlined text-[18px]">brush</span>
+                            Personalizar
+                        </button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group flex flex-col bg-[#F5F5F7] rounded-xl overflow-hidden hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-all duration-300 border border-[#E0E0E0]/50">
+<div class="aspect-[4/5] bg-surface-container w-full relative overflow-hidden">
+<img alt="A sleek, structured 5-panel camper cap in a neutral beige tone resting on a stark white pedestal in a brightly lit studio environment. The aesthetic is extremely clean and gallery-like, with soft shadows providing depth, perfectly suited for a high-end creative marketplace." class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A sleek, structured 5-panel camper cap in a neutral beige tone resting on a stark white pedestal in a brightly lit studio environment. The aesthetic is extremely clean and gallery-like, with soft shadows providing depth, perfectly suited for a high-end creative marketplace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUqjAntH9qWQ40UE0G2_cVjfTgMUhlqS6qHsxyLoCes8tbtGkbwWOCLaqjZvC4GD2lClP03lmyEnh5NmnnLLvd1coDC3tscljetlJUcq45RSsjbLFBrfm0U0pCN8tM0zGiAeppRy-zRVY6iF3_dLga1WGKYwQruQaG1KgewJzHEyZdGZUUWlLVAqzBf3661kJ4S_ADytfVGZwdBUJwV94YIq_ZgG6zpZ3ptkyxdGY179VsdrBJdnywfL3Ksuxw40yIpetleqPR63I"/>
+</div>
+<div class="p-stack-md flex-1 flex flex-col bg-surface">
+<div class="flex justify-between items-start mb-unit">
+<h3 class="text-headline-sm font-headline-sm text-primary line-clamp-1">5-Panel Camper Cap</h3>
+<span class="text-headline-sm font-headline-sm text-primary">$280</span>
+</div>
+<p class="text-caption font-caption text-on-surface-variant mb-stack-sm flex-1">Beige - Ajustable</p>
+<button class="w-full py-2 border-2 border-tertiary text-tertiary font-label-md text-label-md rounded-lg hover:bg-tertiary hover:text-on-tertiary transition-colors flex items-center justify-center gap-unit mt-auto">
+<span class="material-symbols-outlined text-[18px]">brush</span>
+                            Personalizar
+                        </button>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group flex flex-col bg-[#F5F5F7] rounded-xl overflow-hidden hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)] transition-all duration-300 border border-[#E0E0E0]/50">
+<div class="absolute top-4 left-4 z-10">
+<span class="bg-[#00E5FF]/20 text-primary text-caption font-caption px-2 py-1 rounded-full backdrop-blur-sm">Agotado temporalmente</span>
+</div>
+<div class="aspect-[4/5] bg-surface-container w-full relative overflow-hidden opacity-60 grayscale">
+<img alt="A matte black ceramic coffee mug sitting on a pristine white marble surface next to a single green monstera leaf. The setting is bright, modern, and light-filled, creating a sophisticated and clean aesthetic ideal for showcasing custom print designs." class="w-full h-full object-cover" data-alt="A matte black ceramic coffee mug sitting on a pristine white marble surface next to a single green monstera leaf. The setting is bright, modern, and light-filled, creating a sophisticated and clean aesthetic ideal for showcasing custom print designs." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBH_wZ4MdimoHgHHKs7eLJDgQE0tWFyVm8QXRAQTirKRcfGYHALqdY7I0leG6o03GN6Yfvr-W7g_Fgcfr7yiyvdL0ey7grMi2vv-HlIXurfFiZm02Vkw29WBGxWqskf3OonvVtz45oQVFEXl_FWPz-fvH5oqoyXLkriqCrUlVfvXJ5syVIj9yRkQXSykq6YXVcaOEJLbPpwFXqe9aWdErJeu2ptRJNQFkxmXghjJSABi2sv7UtPnszU8HuqJKQRjbg3jPvSeQZ-Vls"/>
+</div>
+<div class="p-stack-md flex-1 flex flex-col bg-surface">
+<div class="flex justify-between items-start mb-unit">
+<h3 class="text-headline-sm font-headline-sm text-on-surface-variant line-clamp-1">Matte Ceramic Mug</h3>
+<span class="text-headline-sm font-headline-sm text-on-surface-variant">$150</span>
+</div>
+<p class="text-caption font-caption text-on-surface-variant mb-stack-sm flex-1">Negro Mate - 11oz</p>
+<button class="w-full py-2 border-2 border-outline-variant text-on-surface-variant font-label-md text-label-md rounded-lg flex items-center justify-center gap-unit mt-auto cursor-not-allowed">
+<span class="material-symbols-outlined text-[18px]">notifications</span>
+                            Avisarme
+                        </button>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-stack-lg flex justify-center gap-unit">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-on-primary font-label-md">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-colors font-label-md">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-colors font-label-md">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary transition-colors">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-surface-container-highest dark:bg-surface-container-lowest border-t border-outline-variant mt-stack-lg">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+<div class="col-span-1 md:col-span-1">
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary block mb-4">Panda Shop</span>
+<p class="text-body-md font-body-md text-on-surface dark:text-on-surface-variant mb-4">
+                    © 2024 Panda Shop. All rights reserved. Urban Craftsmanship &amp; Design.
+                </p>
+</div>
+<div class="col-span-1 md:col-span-3 flex flex-wrap gap-gutter justify-end">
+<a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:underline transition-all text-label-md font-label-md Transition-opacity duration-200" href="#">WhatsApp Catalog</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:underline transition-all text-label-md font-label-md Transition-opacity duration-200" href="#">Instagram @pandashopetg</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:underline transition-all text-label-md font-label-md Transition-opacity duration-200" href="#">Términos y Condiciones</a>
+<a class="text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:underline transition-all text-label-md font-label-md Transition-opacity duration-200" href="#">Política de Privacidad</a>
+</div>
+</div>
+</footer>
+</body></html>

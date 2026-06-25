@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contacto | Panda Shop</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#00e3fd",
+                        "on-background": "#1c1b1b",
+                        "inverse-surface": "#313030",
+                        "surface-tint": "#5e5e5e",
+                        "secondary-fixed-dim": "#00daf3",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#000000",
+                        "surface-container-highest": "#e5e2e1",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#1a1c1d",
+                        "background": "#fcf9f8",
+                        "surface-container-high": "#ebe7e7",
+                        "on-tertiary-fixed-variant": "#454749",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f6f3f2",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e5e2e1",
+                        "surface-bright": "#fcf9f8",
+                        "on-surface": "#1c1b1b",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#e2e2e2",
+                        "on-primary-container": "#848484",
+                        "surface": "#fcf9f8",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "inverse-primary": "#c6c6c6",
+                        "on-tertiary-container": "#838486",
+                        "on-secondary-container": "#00616d",
+                        "on-secondary-fixed-variant": "#004f58",
+                        "tertiary-container": "#1a1c1d",
+                        "inverse-on-surface": "#f3f0ef",
+                        "outline": "#7e7576",
+                        "tertiary-fixed-dim": "#c6c6c8",
+                        "on-primary-fixed-variant": "#474747",
+                        "outline-variant": "#cfc4c5",
+                        "primary-container": "#1b1b1b",
+                        "on-surface-variant": "#4c4546",
+                        "tertiary-fixed": "#e2e2e4",
+                        "secondary-fixed": "#9cf0ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#dcd9d9",
+                        "on-primary-fixed": "#1b1b1b",
+                        "secondary": "#006875",
+                        "surface-container": "#f0edec",
+                        "on-secondary-fixed": "#001f24",
+                        "primary": "#000000",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "unit": "8px",
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "container-max-width": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "caption": ["Inter"],
+                        "display-lg-mobile": ["Montserrat"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Montserrat"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        
+        .input-underline {
+            background-color: transparent;
+            border: none;
+            border-bottom: 1px solid #cfc4c5;
+            border-radius: 0;
+            padding-left: 0;
+            padding-right: 0;
+            transition: border-color 0.3s ease;
+        }
+        .input-underline:focus {
+            outline: none;
+            border-bottom-color: #000000;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col pt-[80px]">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max-width mx-auto">
+<a class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tighter flex items-center gap-2" href="#">
+<img alt="Panda Shop Logo" class="h-8 w-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtEHIIWWhbPqj6EMUzNN5ZyBm99-kUXiMvgcRRRoAng3PkDB5LW3oLEN64606AZrFLaJiRpmWNhbKPhXhcg-qivE2K49kwT_TbqHRzh7qfsgCXi6KuSDHyx1nTppjjAruPeusxqfWyxUXOLPmrcnO-Jn4qJI8XXRy_MdcGmxggsmyQUwMeaIxRLa6RnV0nDtuovsc8mvyxX5XO4mMoIgcX977V289-Az4Fb0Ai_bg1TFDHbLeLTDbEp8kpQnkxtTu4UONB7uZ3unY"/>
+                Panda Shop
+            </a>
+<!-- Desktop Nav Links -->
+<div class="hidden md:flex items-center gap-gutter">
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all duration-200 px-3 py-2 rounded text-label-md font-label-md" href="#">Tienda</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all duration-200 px-3 py-2 rounded text-label-md font-label-md" href="#">Portafolio</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all duration-200 px-3 py-2 rounded text-label-md font-label-md" href="#">Personalizar</a>
+<a class="text-secondary dark:text-secondary-fixed-dim font-bold border-b-2 border-secondary pb-1 text-label-md font-label-md scale-95 duration-150 ease-in-out" href="#">Contacto</a>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="hidden md:flex items-center gap-2 bg-[#00E5FF] text-tertiary px-4 py-2 rounded-DEFAULT text-label-md font-label-md hover:shadow-md transition-all">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+                    WhatsApp
+                </button>
+<div class="flex items-center gap-2">
+<button class="text-primary hover:text-secondary transition-colors p-2 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+</button>
+<button class="text-primary hover:text-secondary transition-colors p-2 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop py-stack-lg">
+<!-- Header -->
+<header class="mb-stack-lg text-center md:text-left">
+<h1 class="text-display-lg-mobile md:text-display-lg font-display-lg-mobile md:font-display-lg text-primary mb-stack-sm">Hablemos.</h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl">Estamos aquí para ayudarte a transformar tus ideas en realidad. Escríbenos para consultas sobre pedidos personalizados, envíos o colaboraciones.</p>
+</header>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-lg">
+<!-- Left Column: Form & Direct Contact -->
+<div class="lg:col-span-7 flex flex-col gap-stack-lg">
+<!-- Direct Links Bento -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-stack-md">
+<a class="bg-surface-container-lowest border border-outline-variant/30 p-6 rounded-xl hover:border-primary/20 transition-colors flex items-center gap-4 group cursor-pointer" href="#">
+<div class="text-[#25D366] group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]" data-weight="fill">forum</span>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm text-primary mb-1">WhatsApp</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Respuesta rápida para consultas directas.</p>
+</div>
+</a>
+<a class="bg-surface-container-lowest border border-outline-variant/30 p-6 rounded-xl hover:border-primary/20 transition-colors flex items-center gap-4 group cursor-pointer" href="#">
+<div class="text-[#E1306C] group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]">photo_camera</span>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm text-primary mb-1">Instagram</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">@pandashopetg</p>
+</div>
+</a>
+</div>
+<!-- Contact Form -->
+<div class="bg-surface-container-lowest border border-outline-variant/30 p-8 rounded-xl relative overflow-hidden">
+<h2 class="text-headline-md font-headline-md text-primary mb-8">Envíanos un mensaje</h2>
+<form class="flex flex-col gap-8 relative z-10">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="flex flex-col">
+<label class="text-label-md font-label-md text-on-surface-variant mb-2" for="name">Nombre</label>
+<input class="input-underline py-2 w-full" id="name" placeholder="Tu nombre" type="text"/>
+</div>
+<div class="flex flex-col">
+<label class="text-label-md font-label-md text-on-surface-variant mb-2" for="email">Email</label>
+<input class="input-underline py-2 w-full" id="email" placeholder="tu@email.com" type="email"/>
+</div>
+</div>
+<div class="flex flex-col">
+<label class="text-label-md font-label-md text-on-surface-variant mb-2" for="subject">Asunto</label>
+<input class="input-underline py-2 w-full" id="subject" placeholder="¿En qué podemos ayudarte?" type="text"/>
+</div>
+<div class="flex flex-col">
+<label class="text-label-md font-label-md text-on-surface-variant mb-2" for="message">Mensaje</label>
+<textarea class="input-underline py-2 w-full resize-none bg-surface-container-low/50 px-3 rounded-t-sm" id="message" placeholder="Cuéntanos los detalles..." rows="4"></textarea>
+</div>
+<button class="self-start bg-primary text-on-primary px-8 py-3 rounded-DEFAULT text-label-md font-label-md hover:bg-inverse-surface transition-colors shadow-sm" type="submit">
+                            Enviar Mensaje
+                        </button>
+</form>
+</div>
+</div>
+<!-- Right Column: FAQ & Location -->
+<div class="lg:col-span-5 flex flex-col gap-stack-lg">
+<!-- FAQ Section -->
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant/30">
+<h2 class="text-headline-sm font-headline-sm text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined">help</span> Preguntas Frecuentes
+                    </h2>
+<div class="flex flex-col gap-4">
+<details class="group cursor-pointer">
+<summary class="flex justify-between items-center font-label-md text-label-md text-primary list-none pb-3 border-b border-outline-variant/30">
+                                Tiempos de producción
+                                <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="text-body-md font-body-md text-on-surface-variant pt-3 pb-1">Los pedidos personalizados toman entre 5 a 7 días hábiles en fabricarse, dependiendo de la complejidad del diseño.</p>
+</details>
+<details class="group cursor-pointer">
+<summary class="flex justify-between items-center font-label-md text-label-md text-primary list-none pb-3 border-b border-outline-variant/30">
+                                Envíos y entregas
+                                <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="text-body-md font-body-md text-on-surface-variant pt-3 pb-1">Realizamos envíos a nivel nacional. El tiempo de entrega estándar es de 2 a 4 días hábiles una vez despachado el producto.</p>
+</details>
+<details class="group cursor-pointer">
+<summary class="flex justify-between items-center font-label-md text-label-md text-primary list-none pb-3 border-b border-outline-variant/30">
+                                Política de devoluciones
+                                <span class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="text-body-md font-body-md text-on-surface-variant pt-3 pb-1">Aceptamos devoluciones únicamente por defectos de fábrica dentro de los primeros 5 días de recibido el producto.</p>
+</details>
+</div>
+</div>
+<!-- Location Map Placeholder -->
+<div class="rounded-xl overflow-hidden border border-outline-variant/30 relative h-[320px] bg-surface-container-high flex items-center justify-center">
+<img alt="Urban map" class="absolute inset-0 w-full h-full object-cover opacity-70" data-alt="A stylized, modern, high-contrast digital map interface showing an urban city grid. The map is designed with a light mode aesthetic, featuring soft gray roads against a pristine white background. A striking electric cyan (#00E5FF) marker pinpoints a specific location, adding a creative, tech-forward pop of color. Subtle drop shadows give the map a sense of depth, fitting a premium, contemporary design system." data-location="El Tigre, Anzoátegui, Venezuela" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjJnskgsCEAyiFI8M1bpKU-izCL-J6qbfJXTJxxApEPMo8YPZm-2hG7gaubxrSOfbl6eyLt-nIBB3wKWy9PR2k8byOf9Gbyg_bIGSFgnqW6wX5qlIQh8BiBGYF6AsFqFIwL0XXJ1R_9CX6gXDBGmB8l3dPnORapclQMYB6XyuFJMaeHCLC0g90nECpjgY6p2HSS1C8dUWFja1BnV2E6YiObEt9es85VQBL5ELUdZGQxL1-_Jn_CMz_ycdrNzdDvxJdomm9ishVq_A"/>
+<div class="glass-panel px-6 py-5 rounded-xl z-10 text-center max-w-[85%] shadow-sm"><a class="flex flex-col items-center group" href="https://maps.app.goo.gl/y3pRGSpJS88ZoHyy7" target="_blank">
+<span class="material-symbols-outlined text-secondary text-[36px] mb-2 group-hover:scale-110 transition-transform" data-weight="fill">location_on</span>
+<h3 class="text-headline-sm font-headline-sm text-primary mb-1">Estudio Panda</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Diseño y Fabricación</p>
+<p class="text-caption font-caption text-on-surface-variant mt-3 text-primary/80">Calle 10, El Tigre, Anzoátegui</p>
+</a></div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-12 bg-surface-container-highest dark:bg-surface-container-lowest border-t border-outline-variant mt-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2">
+<img alt="Panda Shop Logo" class="h-6 w-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtEHIIWWhbPqj6EMUzNN5ZyBm99-kUXiMvgcRRRoAng3PkDB5LW3oLEN64606AZrFLaJiRpmWNhbKPhXhcg-qivE2K49kwT_TbqHRzh7qfsgCXi6KuSDHyx1nTppjjAruPeusxqfWyxUXOLPmrcnO-Jn4qJI8XXRy_MdcGmxggsmyQUwMeaIxRLa6RnV0nDtuovsc8mvyxX5XO4mMoIgcX977V289-Az4Fb0Ai_bg1TFDHbLeLTDbEp8kpQnkxtTu4UONB7uZ3unY"/>
+<span class="text-headline-sm font-headline-sm font-bold text-primary dark:text-inverse-primary">Panda Shop</span>
+</div>
+<p class="text-caption font-caption text-on-surface-variant">Urban Craftsmanship &amp; Design.</p>
+</div>
+<div class="flex flex-col gap-2">
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:underline transition-all" href="#">WhatsApp Catalog</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:underline transition-all" href="#">Instagram @pandashopetg</a>
+</div>
+<div class="flex flex-col gap-2">
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:underline transition-all" href="#">Términos y Condiciones</a>
+<a class="text-label-md font-label-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:underline transition-all" href="#">Política de Privacidad</a>
+</div>
+<div class="flex flex-col justify-end text-body-md font-body-md text-on-surface dark:text-on-surface-variant md:text-right">
+                © 2024 Panda Shop. All rights reserved.
+            </div>
+</div>
+</footer>
+</body></html>

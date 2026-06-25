@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portafolio - Panda Shop</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Montserrat:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#00e3fd",
+                        "on-background": "#1c1b1b",
+                        "inverse-surface": "#313030",
+                        "surface-tint": "#5e5e5e",
+                        "secondary-fixed-dim": "#00daf3",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#000000",
+                        "surface-container-highest": "#e5e2e1",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#1a1c1d",
+                        "background": "#fcf9f8",
+                        "surface-container-high": "#ebe7e7",
+                        "on-tertiary-fixed-variant": "#454749",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f6f3f2",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e5e2e1",
+                        "surface-bright": "#fcf9f8",
+                        "on-surface": "#1c1b1b",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#e2e2e2",
+                        "on-primary-container": "#848484",
+                        "surface": "#fcf9f8",
+                        "primary-fixed-dim": "#c6c6c6",
+                        "inverse-primary": "#c6c6c6",
+                        "on-tertiary-container": "#838486",
+                        "on-secondary-container": "#00616d",
+                        "on-secondary-fixed-variant": "#004f58",
+                        "tertiary-container": "#1a1c1d",
+                        "inverse-on-surface": "#f3f0ef",
+                        "outline": "#7e7576",
+                        "tertiary-fixed-dim": "#c6c6c8",
+                        "on-primary-fixed-variant": "#474747",
+                        "outline-variant": "#cfc4c5",
+                        "primary-container": "#1b1b1b",
+                        "on-surface-variant": "#4c4546",
+                        "tertiary-fixed": "#e2e2e4",
+                        "secondary-fixed": "#9cf0ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#dcd9d9",
+                        "on-primary-fixed": "#1b1b1b",
+                        "secondary": "#006875",
+                        "surface-container": "#f0edec",
+                        "on-secondary-fixed": "#001f24",
+                        "primary": "#000000",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "unit": "8px",
+                        "stack-lg": "32px",
+                        "stack-sm": "8px",
+                        "margin-mobile": "20px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "container-max-width": "1280px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "caption": ["Inter"],
+                        "display-lg-mobile": ["Montserrat"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Montserrat"],
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "caption": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "display-lg-mobile": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+                        "label-md": ["14px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased pt-[80px]">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-md border-b border-outline-variant/30 shadow-sm">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max-width mx-auto">
+<!-- Brand -->
+<div class="flex items-center gap-stack-sm hover:scale-95 duration-150 ease-in-out cursor-pointer">
+<img alt="Panda Shop Logo" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtEHIIWWhbPqj6EMUzNN5ZyBm99-kUXiMvgcRRRoAng3PkDB5LW3oLEN64606AZrFLaJiRpmWNhbKPhXhcg-qivE2K49kwT_TbqHRzh7qfsgCXi6KuSDHyx1nTppjjAruPeusxqfWyxUXOLPmrcnO-Jn4qJI8XXRy_MdcGmxggsmyQUwMeaIxRLa6RnV0nDtuovsc8mvyxX5XO4mMoIgcX977V289-Az4Fb0Ai_bg1TFDHbLeLTDbEp8kpQnkxtTu4UONB7uZ3unY"/>
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tighter hidden md:block">Panda Shop</span>
+</div>
+<!-- Navigation Links (Web) -->
+<ul class="hidden md:flex items-center gap-stack-lg">
+<li><a class="text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Tienda</a></li>
+<li><a class="text-label-md font-label-md text-secondary dark:text-secondary-fixed-dim font-bold border-b-2 border-secondary pb-1" href="#">Portafolio</a></li>
+<li><a class="text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Personalizar</a></li>
+<li><a class="text-label-md font-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-inverse-primary transition-colors" href="#">Contacto</a></li>
+</ul>
+<!-- Actions -->
+<div class="flex items-center gap-stack-md">
+<div class="flex items-center gap-stack-sm text-primary dark:text-inverse-primary hidden sm:flex">
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all duration-200 p-2 rounded-full" data-icon="shopping_cart">shopping_cart</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all duration-200 p-2 rounded-full" data-icon="person">person</span>
+</div>
+<button class="bg-secondary-container text-primary font-label-md text-label-md px-6 py-2.5 rounded-lg hover:shadow-[0_4px_12px_rgba(0,227,253,0.3)] hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                    WhatsApp
+                </button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="w-full px-margin-mobile md:px-margin-desktop py-20 max-w-container-max-width mx-auto flex flex-col items-start gap-stack-md">
+<div class="inline-block bg-secondary-container/20 text-secondary px-4 py-1.5 rounded-full text-label-md font-label-md mb-2">
+            Trabajos Recientes
+        </div>
+<h1 class="text-display-lg-mobile md:text-display-lg font-display-lg-mobile md:font-display-lg text-primary max-w-3xl">
+            Artesanía urbana para marcas que buscan destacar.
+        </h1>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl mt-4">
+            Explora nuestra galería de proyectos personalizados. Desde indumentaria corporativa con un toque street culture, hasta regalos corporativos únicos y prendas de edición limitada.
+        </p>
+</header>
+<!-- Portfolio Gallery Grid (Masonry/Asymmetrical Vibe) -->
+<section class="w-full px-margin-mobile md:px-margin-desktop py-12 max-w-container-max-width mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Item 1 (Large, spans 8 cols) -->
+<article class="md:col-span-8 group relative rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/30 transition-all hover:shadow-[0_12px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1">
+<div class="aspect-w-16 aspect-h-9 w-full h-[400px] md:h-[500px]">
+<img alt="A high-resolution product photography shot of a premium, custom-branded black hoodie with vivid electric cyan geometric embroidery. The hoodie is neatly folded on a minimalist light gray concrete surface, illuminated by soft, natural, diffused studio lighting that highlights the fabric texture. The aesthetic is clean, modern, and high-end streetwear." class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A high-resolution product photography shot of a premium, custom-branded black hoodie with vivid electric cyan geometric embroidery. The hoodie is neatly folded on a minimalist light gray concrete surface, illuminated by soft, natural, diffused studio lighting that highlights the fabric texture. The aesthetic is clean, modern, and high-end streetwear." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABB_aHPlliWQfmbjgpmWh2Z-imkmxJs93cbRlINDiph912q_AGmh3tFF_uCnNyDtj5W8R1qrs5MCEX8hbozK629iHocn0LHzi29qy85YmzzB95EsYg7GuvGprBznqv2FxnppWZYL92EqoE-qmEhT2vLJxwTb6yAy1kqXDkCtXev-vo8v2yMQOSH-80EUduEHQy9k45NohQiWA_4xZES35PDXM2czbefUbu1HUI3v-oi9CPRx5DxfGX8eh2439JZ3Hw4yVgEzng8Kg"/>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-6 glass-card border-t-0 rounded-b-xl border-x-0">
+<span class="inline-block bg-secondary-container/20 text-secondary-container-on px-3 py-1 rounded-full text-caption font-caption mb-2 font-bold tracking-wider uppercase text-secondary">Indumentaria</span>
+<h3 class="text-headline-md font-headline-md text-primary mb-1">Colección "Neon Grid" - Agencia Vertex</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Diseño y producción de sudaderas premium para equipo creativo, combinando bordado de alta densidad con estética minimalista.</p>
+</div>
+</article>
+<!-- Item 2 (Small, spans 4 cols) -->
+<article class="md:col-span-4 group relative rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/30 transition-all hover:shadow-[0_12px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 flex flex-col">
+<div class="w-full h-[250px] md:h-[300px]">
+<img alt="A close-up, highly detailed shot of custom engraved wireless headphones resting on a pristine white acrylic stand. The headphones are matte black with subtle cyan accents. The background is a bright, minimalist studio setting with shallow depth of field, emphasizing the precision craftsmanship and sleek corporate modern style." class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A close-up, highly detailed shot of custom engraved wireless headphones resting on a pristine white acrylic stand. The headphones are matte black with subtle cyan accents. The background is a bright, minimalist studio setting with shallow depth of field, emphasizing the precision craftsmanship and sleek corporate modern style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvocLqSRGX5E_RzO4sP8eaaHq2tfI5K6Hlo7t7wq16ECaXNm01XrqxfA0KGdpYbsKYFm0Kakbi2yxZymGJRJP7BIWtcSijQWS23gLxlO9PCJHkk7nXHKLFgNSB6N3_Sbc-psjK2MBaIRcJ8FerAw-rj4DGrnWQi-XWEpCNZdScSVHwrEh0ltXFQrIoEE_C-JdR_I3zdUMG4jPZPHUAjv-pjlsepp26RnQhblC9dQ9rMV7BOKVy5OMcgu-NDzTKQfwKfdNaUxbdM6c"/>
+</div>
+<div class="p-6 flex-grow flex flex-col justify-end">
+<span class="inline-block bg-secondary-container/20 px-3 py-1 rounded-full text-caption font-caption mb-2 self-start font-bold tracking-wider uppercase text-secondary">Regalos Corporativos</span>
+<h3 class="text-headline-sm font-headline-sm text-primary mb-2">Tech Gear Personalizado</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Auriculares con grabado láser de precisión para evento ejecutivo.</p>
+</div>
+</article>
+<!-- Item 3 (Small, spans 4 cols) -->
+<article class="md:col-span-4 group relative rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/30 transition-all hover:shadow-[0_12px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1 flex flex-col mt-md:mt-0">
+<div class="w-full h-[250px] md:h-[300px]">
+<img alt="A flat lay composition of stylish urban streetwear accessories, including a custom embroidered flat-brim cap and a high-quality canvas tote bag. The items feature bold monochromatic typography. They are arranged on a clean, light-colored wooden surface under bright, even studio lighting. The aesthetic is contemporary, youthful, and professional." class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A flat lay composition of stylish urban streetwear accessories, including a custom embroidered flat-brim cap and a high-quality canvas tote bag. The items feature bold monochromatic typography. They are arranged on a clean, light-colored wooden surface under bright, even studio lighting. The aesthetic is contemporary, youthful, and professional." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVbhqG0elrM2kotIMtg3GdfTn2PXymyOsnhV5ZDJ92krDkb7yZNU9gnMQxXwtmw62admwQnyThsvD3yualJyPxfo22ium749sRP5DoCmlNc7gjUi-uFyYjicLoxaB07D0yEeTcXVLqAJxSSbxzK1mSDoTzeV07aSUJFT2u-R2G2XQwfcIs4-4E1xuqLPWT7PTdSyd2PBuLjXGDHPE9ZdxQSpfe8KQOaaiReeCBNb9VwwjuCJkwUf408K0C1ZEhM-eJftBYP1BEGVA"/>
+</div>
+<div class="p-6 flex-grow flex flex-col justify-end">
+<span class="inline-block bg-secondary-container/20 px-3 py-1 rounded-full text-caption font-caption mb-2 self-start font-bold tracking-wider uppercase text-secondary">Accesorios</span>
+<h3 class="text-headline-sm font-headline-sm text-primary mb-2">Urban Merch Pack</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Gorras y totes bordados para festival de música independiente.</p>
+</div>
+</article>
+<!-- Item 4 (Large, spans 8 cols) -->
+<article class="md:col-span-8 group relative rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant/30 transition-all hover:shadow-[0_12px_32px_rgba(0,0,0,0.12)] hover:-translate-y-1">
+<div class="w-full h-[400px] md:h-[500px]">
+<img alt="A dynamic lifestyle photograph of a model wearing a limited edition, custom-printed oversized t-shirt in an urban setting. The t-shirt features a striking black and white graphic with a single pop of cyan. The background is a slightly blurred, bright, modern city street with glass architecture reflecting sunlight. The mood is energetic and highly stylized." class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A dynamic lifestyle photograph of a model wearing a limited edition, custom-printed oversized t-shirt in an urban setting. The t-shirt features a striking black and white graphic with a single pop of cyan. The background is a slightly blurred, bright, modern city street with glass architecture reflecting sunlight. The mood is energetic and highly stylized." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAcNobaBRNFyNmbUgQ398s9Lze9nWFrS6YyIEtxefsCzKq1ax5A0Mq0SwD0VRFopyuBXJvXUMvcDX12OtRvI6Mc6JEHyo1chYoNO4vXHFWpReCRZAF6BDXMWTeMi-Hm6B6iJqDN6asnIp-yJL53-Aw56QGA0B54h2ICNJQbsoHZLQ51AvBZ25idANTCBX4C-n00ZmY8A-C8hQdkB7Tv1iqLb8ARJFn4CbXDK4BywB4vXCKJw8HTGA2k6vF6ksd62Qz4SivfjnULNY4"/>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-6 glass-card border-t-0 rounded-b-xl border-x-0">
+<span class="inline-block bg-secondary-container/20 px-3 py-1 rounded-full text-caption font-caption mb-2 font-bold tracking-wider uppercase text-secondary">Streetwear</span>
+<h3 class="text-headline-md font-headline-md text-primary mb-1">Cápsula "Concrete"</h3>
+<p class="text-body-md font-body-md text-on-surface-variant">Serie limitada de camisetas oversized con impresión serigráfica de alta opacidad y detalles reflectantes para marca emergente.</p>
+</div>
+</article>
+</div>
+</section>
+<!-- Testimonials Section -->
+<section class="w-full bg-surface-container-low py-20 mt-12 border-y border-outline-variant/20">
+<div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+<h2 class="text-headline-md font-headline-md font-extrabold text-primary text-center mb-12">Testimonios de Clientes</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-lg">
+<!-- Testimonial 1 -->
+<div class="bg-surface p-8 rounded-xl border border-outline-variant/30 relative hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-all duration-300">
+<span class="material-symbols-outlined text-secondary-container text-4xl absolute -top-4 left-8 bg-surface px-2">format_quote</span>
+<p class="text-body-md font-body-md text-on-surface-variant italic mb-6 pt-4">"El nivel de detalle en nuestras chamarras corporativas superó las expectativas. Panda Shop logró traducir nuestra identidad formal en algo que el equipo realmente quiere usar los fines de semana."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-dim border border-outline-variant/50 flex items-center justify-center font-bold text-primary">MC</div>
+<div>
+<h4 class="text-label-md font-label-md font-bold text-primary">María Cortez</h4>
+<p class="text-caption font-caption text-on-surface-variant">Directora Creativa, Vertex</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-surface p-8 rounded-xl border border-outline-variant/30 relative hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-all duration-300">
+<span class="material-symbols-outlined text-secondary-container text-4xl absolute -top-4 left-8 bg-surface px-2">format_quote</span>
+<p class="text-body-md font-body-md text-on-surface-variant italic mb-6 pt-4">"Buscábamos un proveedor que entendiera la cultura street sin sacrificar la calidad premium que requiere nuestra marca. La cápsula que produjeron fue un sold-out inmediato."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-dim border border-outline-variant/50 flex items-center justify-center font-bold text-primary">DR</div>
+<div>
+<h4 class="text-label-md font-label-md font-bold text-primary">Daniel Ríos</h4>
+<p class="text-caption font-caption text-on-surface-variant">Fundador, Concrete Brand</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="bg-surface p-8 rounded-xl border border-outline-variant/30 relative hover:shadow-[0_8px_24px_rgba(0,0,0,0.06)] transition-all duration-300">
+<span class="material-symbols-outlined text-secondary-container text-4xl absolute -top-4 left-8 bg-surface px-2">format_quote</span>
+<p class="text-body-md font-body-md text-on-surface-variant italic mb-6 pt-4">"Excelente servicio al cliente y tiempos de entrega precisos. Los regalos de fin de año con grabado láser fueron el detalle perfecto para nuestros socios estratégicos."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-dim border border-outline-variant/50 flex items-center justify-center font-bold text-primary">AL</div>
+<div>
+<h4 class="text-label-md font-label-md font-bold text-primary">Ana López</h4>
+<p class="text-caption font-caption text-on-surface-variant">Gerente de RRHH, TechCorp</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer (Shared Component) -->
+<footer class="w-full py-12 bg-surface-container-highest dark:bg-surface-container-lowest border-t border-outline-variant text-on-surface dark:text-on-surface-variant">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+<!-- Brand Column -->
+<div class="flex flex-col gap-stack-sm">
+<span class="text-headline-sm font-headline-sm font-extrabold text-primary dark:text-inverse-primary tracking-tighter">Panda Shop</span>
+<p class="text-body-md font-body-md text-on-surface-variant mt-4">
+                    © 2024 Panda Shop. All rights reserved. Urban Craftsmanship &amp; Design.
+                </p>
+</div>
+<!-- Links Column 1 -->
+<div class="flex flex-col gap-stack-sm">
+<h4 class="text-label-md font-label-md font-bold text-primary mb-2">Conectar</h4>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:translate-x-1 transition-all duration-200" href="#">WhatsApp Catalog</a>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:translate-x-1 transition-all duration-200" href="#">Instagram @pandashopetg</a>
+</div>
+<!-- Links Column 2 -->
+<div class="flex flex-col gap-stack-sm">
+<h4 class="text-label-md font-label-md font-bold text-primary mb-2">Legal</h4>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:translate-x-1 transition-all duration-200" href="#">Términos y Condiciones</a>
+<a class="text-body-md font-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary hover:translate-x-1 transition-all duration-200" href="#">Política de Privacidad</a>
+</div>
+<!-- Empty Column for Grid Balance -->
+<div></div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,9 @@
+node_modules/
+.env
+uploads/
+.agents/
+scratch/
+__pycache__/
+*.zip
+ESTILO_DISENO_NUEVO/
+database.json

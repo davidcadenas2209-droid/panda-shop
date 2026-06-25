@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portafolio - Panda Shop</title>
+<!-- Google Fonts & Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@400;700;800&amp;family=Hanken+Grotesk:wght@400;700&amp;family=Space+Mono:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#2f3131",
+                    "surface-container-high": "#2a2a2a",
+                    "tertiary-container": "#6a6c6c",
+                    "inverse-primary": "#9000de",
+                    "secondary-container": "#474746",
+                    "secondary-fixed": "#e5e2e1",
+                    "outline": "#9a8ca0",
+                    "secondary": "#c8c6c5",
+                    "surface-bright": "#3a3939",
+                    "tertiary": "#c6c6c7",
+                    "inverse-surface": "#e5e2e1",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "on-secondary-fixed-variant": "#474746",
+                    "on-background": "#e5e2e1",
+                    "background": "#000000",
+                    "on-error-container": "#ffdad6",
+                    "error-container": "#93000a",
+                    "on-primary-container": "#f9e8ff",
+                    "on-tertiary-container": "#eeeeee",
+                    "surface-container-lowest": "#000000",
+                    "on-secondary-container": "#b7b5b4",
+                    "on-surface-variant": "#d1c1d7",
+                    "surface-dim": "#000000",
+                    "surface-variant": "#353534",
+                    "outline-variant": "#4e4355",
+                    "inverse-on-surface": "#313030",
+                    "primary-fixed": "#f3daff",
+                    "primary-fixed-dim": "#e3b5ff",
+                    "surface": "#000000",
+                    "surface-container": "#201f1f",
+                    "surface-container-low": "#1c1b1b",
+                    "tertiary-fixed": "#e2e2e2",
+                    "on-secondary": "#313030",
+                    "on-primary-fixed-variant": "#6e00ab",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "surface-tint": "#e3b5ff",
+                    "primary-container": "#a020f0",
+                    "on-primary-fixed": "#2f004c",
+                    "surface-container-highest": "#353534",
+                    "error": "#ffb4ab",
+                    "on-surface": "#e5e2e1",
+                    "on-error": "#690005",
+                    "primary": "#e3b5ff",
+                    "on-primary": "#4d007a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "1rem",
+                    "stack-sm": "8px",
+                    "stack-lg": "32px",
+                    "grid-margin": "2rem",
+                    "stack-xl": "64px",
+                    "stack-md": "16px",
+                    "stack-xs": "4px",
+                    "margin-mobile": "1rem",
+                    "margin-desktop": "2rem",
+                    "container-max-width": "1280px"
+            },
+            "fontFamily": {
+                    "body-md": ["Hanken Grotesk"],
+                    "label-mono": ["Space Mono"],
+                    "headline-lg-mobile": ["Anybody"],
+                    "label-mono-bold": ["Space Mono"],
+                    "headline-md": ["Anybody"],
+                    "headline-xl": ["Anybody"],
+                    "headline-lg": ["Anybody"],
+                    "body-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "label-mono-bold": ["12px", {"lineHeight": "16px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "headline-xl": ["80px", {"lineHeight": "88px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "headline-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neo-shadow {
+            box-shadow: 4px 4px 0px 0px #e3b5ff;
+        }
+        .neo-shadow-active:active {
+            box-shadow: 0px 0px 0px 0px #e3b5ff;
+            transform: translate(4px, 4px);
+        }
+        .glitch-hover {
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .glitch-hover:hover {
+            transform: scale(1.03);
+        }
+        .scrolling-text {
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        ::selection {
+            background: #e3b5ff;
+            color: #000;
+        }
+        
+        .nav-link-hover::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: #e3b5ff;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+            transform-origin: left;
+        }
+        .nav-link-hover:hover::after {
+            transform: scaleX(1);
+        }
+    </style>
+<!-- Global Dynamic SEO -->
+<script>
+        (async function() {
+            try {
+                const res = await fetch('/api/seo');
+                const seo = await res.json();
+                if (seo.title) document.title = seo.title;
+                if (seo.description) {
+                    let metaDesc = document.querySelector('meta[name="description"]');
+                    if (!metaDesc) {
+                        metaDesc = document.createElement('meta');
+                        metaDesc.name = "description";
+                        document.head.appendChild(metaDesc);
+                    }
+                    metaDesc.content = seo.description;
+                }
+            } catch(e) {}
+        })();
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-fixed-dim selection:text-on-primary min-h-screen overflow-x-hidden pt-[80px]">
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 w-full z-50 bg-background border-b-2 border-primary shadow-[4px_4px_0px_0px_rgba(221,183,255,1)]">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-container-max-width mx-auto">
+<!-- Brand -->
+<a class="flex items-center gap-2 group hover:scale-105 transition-transform duration-300 drop-shadow-md cursor-pointer" href="index.html">
+<img alt="Panda Shop Logo" class="w-12 h-12 object-contain" src="/uploads/logo.png"/>
+<span class="text-headline-md font-headline-md font-black text-on-surface uppercase tracking-tighter hidden md:block">Panda Shop</span>
+</a>
+<!-- Navigation Links (Web) -->
+<nav class="hidden md:flex items-center gap-8 font-label-mono text-[14px]">
+<a class="text-on-surface hover:text-primary-fixed-dim transition-colors hover:bg-primary hover:text-on-primary duration-300 px-2 py-1 uppercase" href="index.html">Inicio</a>
+<a class="text-on-surface hover:text-primary-fixed-dim transition-colors hover:bg-primary hover:text-on-primary duration-300 px-2 py-1 uppercase" href="tienda.html">Tienda</a>
+<a class="text-primary font-bold border-b-4 border-primary pb-1 uppercase" href="portafolio.html">Portafolio</a>
+<a class="text-on-surface hover:text-primary-fixed-dim transition-colors hover:bg-primary hover:text-on-primary duration-300 px-2 py-1 uppercase" href="contacto.html">Contacto</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center gap-stack-md">
+<div class="flex items-center gap-stack-sm text-primary hidden sm:flex">
+<button class="text-primary hover:text-primary-fixed-dim transition-colors p-2">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+</button>
+<button class="text-primary hover:text-primary-fixed-dim transition-colors p-2">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+<a href="https://wa.me/584129796502" target="_blank" class="hidden md:flex bg-transparent text-primary border-2 border-primary px-4 py-2 font-label-mono text-[14px] uppercase tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 neo-shadow neo-shadow-active items-center gap-2">
+                    WhatsApp
+                </a>
+<button class="md:hidden p-2 text-primary hover:text-primary-fixed-dim" id="mobile-menu-btn"><span class="material-symbols-outlined">menu</span></button>
+</div>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="w-full px-margin-mobile md:px-margin-desktop py-20 max-w-container-max-width mx-auto flex flex-col items-start gap-stack-md">
+<div class="inline-block border-2 border-primary text-primary px-4 py-1.5 font-label-mono font-bold uppercase neo-shadow neo-shadow-active mb-2 bg-surface-container-highest transform -rotate-1">
+            Trabajos Recientes
+        </div>
+<h1 class="text-headline-lg-mobile md:text-headline-xl font-headline-lg-mobile md:font-headline-xl uppercase text-on-surface glitch-hover max-w-3xl">
+            Artesanía urbana para marcas que buscan <span class="text-primary-fixed-dim italic px-2 bg-surface-container-highest border border-primary neo-shadow neo-shadow-active inline-block transform rotate-1">destacar.</span>
+</h1>
+<p class="text-body-lg font-body-lg text-secondary max-w-2xl mt-4 border-l-4 border-primary pl-4 py-2 bg-surface-container-low/50 backdrop-blur-sm">
+            Explora nuestra galería de proyectos personalizados. Desde indumentaria corporativa con un toque street culture, hasta regalos corporativos únicos y prendas de edición limitada.
+        </p>
+</section>
+<!-- Portfolio Gallery Grid (Masonry/Asymmetrical Vibe) -->
+<section class="w-full px-margin-mobile md:px-margin-desktop py-12 max-w-container-max-width mx-auto">
+<!-- Filter Buttons -->
+<div class="flex justify-center flex-wrap gap-4 mb-12">
+<button class="filter-btn active bg-primary text-on-primary border-2 border-primary neo-shadow neo-shadow-active px-4 py-2 font-bold uppercase text-[14px] font-label-mono transition-all" data-filter="all">TODOS</button>
+<button class="filter-btn bg-transparent border-2 border-surface-variant text-secondary hover:border-primary hover:text-primary px-4 py-2 font-bold uppercase text-[14px] font-label-mono transition-all" data-filter="indumentaria">INDUMENTARIA</button>
+<button class="filter-btn bg-transparent border-2 border-surface-variant text-secondary hover:border-primary hover:text-primary px-4 py-2 font-bold uppercase text-[14px] font-label-mono transition-all" data-filter="regalos">REGALOS CORP.</button>
+<button class="filter-btn bg-transparent border-2 border-surface-variant text-secondary hover:border-primary hover:text-primary px-4 py-2 font-bold uppercase text-[14px] font-label-mono transition-all" data-filter="streetwear">STREETWEAR</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter" id="portfolio-grid">
+<!-- Injected by JS -->
+</div>
+</section>
+<!-- Testimonials Section -->
+<section class="w-full bg-surface-container-low border-y-4 border-primary py-20 mt-12">
+<div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+<h2 class="text-headline-md font-headline-md font-extrabold uppercase text-on-surface text-center mb-16 glitch-hover">Testimonios de Clientes</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-lg">
+<!-- Testimonial 1 -->
+<div class="bg-background p-8 border-2 border-primary relative hover:-translate-y-2 hover:-translate-x-2 hover:neo-shadow neo-shadow-active transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl absolute -top-5 left-8 bg-background border-2 border-primary px-2 py-1 transform rotate-6">format_quote</span>
+<p class="text-body-md font-body-md text-secondary italic mb-6 pt-4">"El nivel de detalle en nuestras chamarras corporativas superó las expectativas. Panda Shop logró traducir nuestra identidad formal en algo que el equipo realmente quiere usar los fines de semana."</p>
+<div class="flex items-center gap-4 border-t-2 border-surface-variant pt-4">
+<div class="w-12 h-12 bg-primary text-on-primary border-2 border-primary flex items-center justify-center font-bold text-[14px] transform -rotate-3">MC</div>
+<div>
+<h4 class="text-[14px] font-label-mono font-bold uppercase text-on-surface">María Cortez</h4>
+<p class="text-[10px] font-label-mono text-[10px] text-primary">Directora Creativa, Vertex</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-background p-8 border-2 border-primary relative hover:-translate-y-2 hover:-translate-x-2 hover:neo-shadow neo-shadow-active transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl absolute -top-5 left-8 bg-background border-2 border-primary px-2 py-1 transform -rotate-3">format_quote</span>
+<p class="text-body-md font-body-md text-secondary italic mb-6 pt-4">"Buscábamos un proveedor que entendiera la cultura street sin sacrificar la calidad premium que requiere nuestra marca. La cápsula que produjeron fue un sold-out inmediato."</p>
+<div class="flex items-center gap-4 border-t-2 border-surface-variant pt-4">
+<div class="w-12 h-12 bg-primary text-on-primary border-2 border-primary flex items-center justify-center font-bold text-[14px] transform rotate-2">DR</div>
+<div>
+<h4 class="text-[14px] font-label-mono font-bold uppercase text-on-surface">Daniel Ríos</h4>
+<p class="text-[10px] font-label-mono text-[10px] text-primary">Fundador, Concrete Brand</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="bg-background p-8 border-2 border-primary relative hover:-translate-y-2 hover:-translate-x-2 hover:neo-shadow neo-shadow-active transition-all duration-300">
+<span class="material-symbols-outlined text-primary text-4xl absolute -top-5 left-8 bg-background border-2 border-primary px-2 py-1 transform rotate-3">format_quote</span>
+<p class="text-body-md font-body-md text-secondary italic mb-6 pt-4">"Excelente servicio al cliente y tiempos de entrega precisos. Los regalos de fin de año con grabado láser fueron el detalle perfecto para nuestros socios estratégicos."</p>
+<div class="flex items-center gap-4 border-t-2 border-surface-variant pt-4">
+<div class="w-12 h-12 bg-primary text-on-primary border-2 border-primary flex items-center justify-center font-bold text-[14px] transform -rotate-6">AL</div>
+<div>
+<h4 class="text-[14px] font-label-mono font-bold uppercase text-on-surface">Ana López</h4>
+<p class="text-[10px] font-label-mono text-[10px] text-primary">Gerente de RRHH, TechCorp</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer (Shared Component) -->
+<footer class="w-full py-16 bg-surface-container-lowest border-t-4 border-primary mt-12">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto">
+<!-- Brand Column -->
+<div class="flex flex-col gap-stack-sm">
+<span class="text-headline-md font-headline-md font-black text-on-surface uppercase tracking-tighter">PANDA SHOP</span>
+<p class="text-body-md font-body-md text-secondary mt-4">
+                    © 2024 Panda Shop. All rights reserved. Urban Craftsmanship &amp; Design.
+                </p>
+</div>
+<!-- Links Column 1 -->
+<div class="flex flex-col gap-2 font-label-mono-bold text-[12px]">
+<h4 class="font-bold text-primary mb-2 uppercase tracking-widest">Conectar</h4>
+<a class="text-secondary hover:text-primary hover:underline transition-all opacity-80 hover:opacity-100" href="#">WhatsApp Catalog</a>
+<a class="text-secondary hover:text-primary hover:underline transition-all opacity-80 hover:opacity-100" href="#">Instagram @pandashopetg</a>
+</div>
+<!-- Links Column 2 -->
+<div class="flex flex-col gap-2 font-label-mono-bold text-[12px]">
+<h4 class="font-bold text-primary mb-2 uppercase tracking-widest">Legal</h4>
+<a class="text-secondary hover:text-primary hover:underline transition-all opacity-80 hover:opacity-100" href="#">Términos y Condiciones</a>
+<a class="text-secondary hover:text-primary hover:underline transition-all opacity-80 hover:opacity-100" href="#">Política de Privacidad</a>
+</div>
+<!-- Empty Column for Grid Balance -->
+<div></div>
+</div>
+</footer>
+<!-- Mobile Menu -->
+<div id="mobile-menu" style="display:none;position:fixed;top:72px;left:0;right:0;bottom:0;background:#000000;z-index:49;padding:32px 20px;flex-direction:column;gap:16px;border-top:2px solid #e3b5ff;">
+<a href="index.html" style="font-family:Montserrat,sans-serif;font-size:20px;font-weight:900;color:#e2e2e2;padding:16px 0;border-bottom:1px solid #353535;text-transform:uppercase;">Inicio</a>
+<a href="tienda.html" style="font-family:Montserrat,sans-serif;font-size:20px;font-weight:900;color:#e2e2e2;padding:16px 0;border-bottom:1px solid #353535;text-transform:uppercase;">Tienda</a>
+<a href="portafolio.html" style="font-family:Montserrat,sans-serif;font-size:20px;font-weight:900;color:#e3b5ff;padding:16px 0;border-bottom:1px solid #353535;text-transform:uppercase;">Portafolio</a>
+<a href="contacto.html" style="font-family:Montserrat,sans-serif;font-size:20px;font-weight:900;color:#e2e2e2;padding:16px 0;border-bottom:1px solid #353535;text-transform:uppercase;">Contacto</a>
+<a class="neo-shadow neo-shadow-active" href="https://wa.me/584129796502" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:2px solid #e3b5ff;color:#e3b5ff;padding:14px 24px;font-weight:600;font-size:14px;margin-top:16px;text-decoration:none;text-transform:uppercase;letter-spacing:0.1em;" target="_blank">WhatsApp</a>
+</div>
+<script src="js/main.js"></script>
+
+<script src="js/cart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const res = await fetch('/api/portfolio');
+            const portfolio = await res.json();
+            const grid = document.getElementById('portfolio-grid');
+            const filterContainer = document.querySelector('.flex.justify-center.flex-wrap.gap-4.mb-12');
+            
+            // Extract unique tags for filters
+            const tags = ['all', ...new Set(portfolio.map(p => (p.tag || 'Otros').toLowerCase()))];
+            
+            // Rebuild filters
+            if(filterContainer) {
+                filterContainer.innerHTML = tags.map(tag => `
+                    <button class="filter-btn ${tag === 'all' ? 'active bg-primary text-on-primary border-2 border-primary neo-shadow neo-shadow-active' : 'bg-transparent border-2 border-surface-variant text-secondary hover:border-primary hover:text-primary'} px-4 py-2 font-bold uppercase text-[14px] font-label-mono transition-all" data-filter="${tag}">
+                        ${tag === 'all' ? 'TODOS' : tag.toUpperCase()}
+                    </button>
+                `).join('');
+            }
+            
+            function renderItems(filterTag = 'all') {
+                grid.innerHTML = '';
+                const filtered = filterTag === 'all' ? portfolio : portfolio.filter(p => (p.tag || 'Otros').toLowerCase() === filterTag);
+                
+                filtered.forEach((p, i) => {
+                    // Alternating sizes for masonry vibe
+                    const cols = (i % 3 === 0) ? 'md:col-span-8' : 'md:col-span-4';
+                    const hClass = (i % 3 === 0) ? 'h-[400px] md:h-[500px]' : 'h-[250px] md:h-[300px] flex flex-col';
+                    const imgH = (i % 3 === 0) ? 'w-full h-[400px] md:h-[500px]' : 'w-full h-[250px] md:h-[300px]';
+                    const textContainer = (i % 3 === 0) 
+                        ? 'absolute bottom-0 left-0 w-full p-6 bg-background border-t-2 border-primary'
+                        : 'p-6 flex-grow flex flex-col justify-end bg-background border-t-2 border-primary';
+                        
+                    grid.innerHTML += `
+                        <article class="portfolio-item ${cols} group relative overflow-hidden bg-background border-2 border-primary transition-all duration-300 hover:neo-shadow neo-shadow-active hover:-translate-y-2 hover:-translate-x-2">
+                            <div class="${imgH}">
+                                <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-700 cursor-pointer " src="${p.image}" onclick="openLightbox('${p.image}')"/>
+                            </div>
+                            <div class="${textContainer}">
+                                <span class="inline-block border border-primary text-primary px-2 py-1 text-[12px] font-label-mono-bold mb-3 font-bold uppercase tracking-wider">${p.tag || 'Otros'}</span>
+                                <h3 class="${(i % 3 === 0) ? 'font-headline-md text-xl md:text-2xl mb-2' : 'font-headline-md text-lg md:text-xl mb-2'} text-on-surface font-bold uppercase glitch-hover inline-block">${p.title}</h3>
+                                <p class="text-body-md font-body-md text-secondary border-l-2 border-primary pl-3 mt-2">${p.desc}</p>
+                            </div>
+                        </article>
+                    `;
+                });
+            }
+            
+            renderItems();
+            
+            // Bind filters
+            if(filterContainer) {
+                filterContainer.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('filter-btn')) {
+                        document.querySelectorAll('.filter-btn').forEach(b => {
+                            b.classList.remove('active', 'bg-primary', 'text-on-primary', 'border-primary', 'neo-shadow', 'neo-shadow-active');
+                            b.classList.add('bg-transparent', 'border-surface-variant', 'text-secondary');
+                        });
+                        e.target.classList.add('active', 'bg-primary', 'text-on-primary', 'border-primary', 'neo-shadow', 'neo-shadow-active');
+                        e.target.classList.remove('bg-transparent', 'border-surface-variant', 'text-secondary');
+                        renderItems(e.target.getAttribute('data-filter'));
+                    }
+                });
+            }
+        } catch(e) { console.error('Error fetching portfolio', e); }
+    });
+</script>
+
+<!-- Lightbox Modal -->
+<div id="lightbox-modal" class="fixed inset-0 bg-background/95 backdrop-blur-sm z-[100] hidden items-center justify-center p-4">
+    <button onclick="closeLightbox()" class="absolute top-6 right-6 text-primary hover:text-white transition-colors bg-surface-container rounded-none p-2 border-2 border-primary">
+        <span class="material-symbols-outlined text-3xl block">close</span>
+    </button>
+    <div class="max-w-5xl max-h-[90vh] relative w-full h-full flex items-center justify-center">
+        <img loading="lazy" id="lightbox-img" src="" class="max-w-full max-h-full object-contain border-4 border-primary neo-shadow neo-shadow-active shadow-primary" alt="Vista previa">
+    </div>
+</div>
+
+<script>
+    function openLightbox(src) {
+        const modal = document.getElementById('lightbox-modal');
+        const img = document.getElementById('lightbox-img');
+        img.src = src;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        const modal = document.getElementById('lightbox-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+    }
+
+    // Close on click outside
+    document.getElementById('lightbox-modal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeLightbox();
+        }
+    });
+    
+    // Close on escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && !document.getElementById('lightbox-modal').classList.contains('hidden')) {
+            closeLightbox();
+        }
+    });
+</script>
+</body></html>

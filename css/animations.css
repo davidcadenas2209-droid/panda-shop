@@ -1,0 +1,67 @@
+/* ============================================
+   PANDA SHOP — Animations
+   ============================================ */
+
+/* ── Fade In Up (Scroll reveal) ── */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── Stagger children delay ── */
+.stagger > *:nth-child(1) { transition-delay: 0ms; }
+.stagger > *:nth-child(2) { transition-delay: 100ms; }
+.stagger > *:nth-child(3) { transition-delay: 200ms; }
+.stagger > *:nth-child(4) { transition-delay: 300ms; }
+
+/* ── Pulse glow for accent elements ── */
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.4); }
+    50% { box-shadow: 0 0 20px rgba(0, 229, 255, 0.4); }
+}
+.pulse-glow { animation: pulseGlow 2s infinite; }
+
+/* ── Hover lift ── */
+.hover-lift { transition: transform var(--transition-smooth), box-shadow var(--transition-smooth); }
+.hover-lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-xl); }
+
+/* ── Scale hover ── */
+.hover-scale { transition: transform var(--transition-smooth); }
+.hover-scale:hover { transform: scale(1.05); }
+
+/* ── Image zoom on parent hover ── */
+.img-zoom { transition: transform var(--transition-extra); }
+.group-hover-zoom:hover .img-zoom { transform: scale(1.1); }
+
+/* ── Overlay reveal ── */
+.overlay-reveal {
+    position: absolute; inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    transition: opacity var(--transition-smooth);
+}
+.group-hover-zoom:hover .overlay-reveal { opacity: 1; }
+.overlay-reveal__btn {
+    background: #fff;
+    color: var(--primary);
+    border-radius: var(--radius-full);
+    padding: 12px;
+    transform: scale(0.5);
+    transition: all var(--transition-slow);
+}
+.group-hover-zoom:hover .overlay-reveal__btn { transform: scale(1); }
+.overlay-reveal__btn:hover { background: var(--accent); }
+
+/* ── Spin (loading) ── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.animate-spin { animation: spin 1s linear infinite; }

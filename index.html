@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Panda Shop - Llevamos tus ideas al siguiente nivel</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@400;700;800&amp;family=Hanken+Grotesk:wght@400;700&amp;family=Space+Mono:wght@400;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary": "#2f3131",
+                    "surface-container-high": "#2a2a2a",
+                    "tertiary-container": "#6a6c6c",
+                    "inverse-primary": "#9000de",
+                    "secondary-container": "#474746",
+                    "secondary-fixed": "#e5e2e1",
+                    "outline": "#9a8ca0",
+                    "secondary": "#c8c6c5",
+                    "surface-bright": "#3a3939",
+                    "tertiary": "#c6c6c7",
+                    "inverse-surface": "#e5e2e1",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "on-secondary-fixed-variant": "#474746",
+                    "on-background": "#e5e2e1",
+                    "background": "#000000",
+                    "on-error-container": "#ffdad6",
+                    "error-container": "#93000a",
+                    "on-primary-container": "#f9e8ff",
+                    "on-tertiary-container": "#eeeeee",
+                    "surface-container-lowest": "#000000",
+                    "on-secondary-container": "#b7b5b4",
+                    "on-surface-variant": "#d1c1d7",
+                    "surface-dim": "#000000",
+                    "surface-variant": "#353534",
+                    "outline-variant": "#4e4355",
+                    "inverse-on-surface": "#313030",
+                    "primary-fixed": "#f3daff",
+                    "primary-fixed-dim": "#e3b5ff",
+                    "surface": "#000000",
+                    "surface-container": "#201f1f",
+                    "surface-container-low": "#1c1b1b",
+                    "tertiary-fixed": "#e2e2e2",
+                    "on-secondary": "#313030",
+                    "on-primary-fixed-variant": "#6e00ab",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "surface-tint": "#e3b5ff",
+                    "primary-container": "#a020f0",
+                    "on-primary-fixed": "#2f004c",
+                    "surface-container-highest": "#353534",
+                    "error": "#ffb4ab",
+                    "on-surface": "#e5e2e1",
+                    "on-error": "#690005",
+                    "primary": "#e3b5ff",
+                    "on-primary": "#4d007a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "1rem",
+                    "stack-sm": "8px",
+                    "stack-lg": "32px",
+                    "grid-margin": "2rem",
+                    "stack-xl": "64px",
+                    "stack-md": "16px",
+                    "stack-xs": "4px",
+                    "margin-mobile": "1rem",
+                    "margin-desktop": "2rem",
+                    "container-max-width": "1280px"
+            },
+            "fontFamily": {
+                    "body-md": ["Hanken Grotesk"],
+                    "label-mono": ["Space Mono"],
+                    "headline-lg-mobile": ["Anybody"],
+                    "label-mono-bold": ["Space Mono"],
+                    "headline-md": ["Anybody"],
+                    "headline-xl": ["Anybody"],
+                    "headline-lg": ["Anybody"],
+                    "body-lg": ["Hanken Grotesk"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-mono": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "label-mono-bold": ["12px", {"lineHeight": "16px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "28px", "fontWeight": "700"}],
+                    "headline-xl": ["80px", {"lineHeight": "88px", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "headline-lg": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .neo-shadow {
+            box-shadow: 4px 4px 0px 0px #e3b5ff;
+        }
+        .neo-shadow-active:active {
+            box-shadow: 0px 0px 0px 0px #e3b5ff;
+            transform: translate(4px, 4px);
+        }
+        .glitch-hover {
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .glitch-hover:hover {
+            transform: scale(1.03);
+        }
+        .scrolling-text {
+            white-space: nowrap;
+            overflow: hidden;
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        ::selection {
+            background: #e3b5ff;
+            color: #000;
+        }
+        
+        .nav-link-hover::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: #e3b5ff;
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+            transform-origin: left;
+        }
+        .nav-link-hover:hover::after {
+            transform: scaleX(1);
+        }
+    </style>
+<!-- Global Dynamic SEO -->
+<script>
+        (async function() {
+            try {
+                const res = await fetch('/api/seo?t=' + Date.now());
+                const seo = await res.json();
+                if (seo.title) document.title = seo.title;
+                if (seo.description) {
+                    let metaDesc = document.querySelector('meta[name="description"]');
+                    if (!metaDesc) {
+                        metaDesc = document.createElement('meta');
+                        metaDesc.name = "description";
+                        document.head.appendChild(metaDesc);
+                    }
+                    metaDesc.content = seo.description;
+                }
+            } catch(e) {}
+        })();
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col pt-[72px] selection:bg-primary-fixed-dim selection:text-on-primary overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-background/90 dark:bg-background/90 backdrop-blur-md border-b-2 border-primary shadow-[4px_4px_0px_0px_rgba(221,183,255,1)] transition-all duration-300 h-[72px]">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-full max-w-container-max-width mx-auto">
+<a class="flex items-center gap-2 group hover:scale-105 transition-transform duration-300 drop-shadow-md" href="index.html">
+<img alt="Panda Shop Logo" class="h-12 w-12 object-contain" src="/uploads/logo.png"/>
+<span class="text-headline-md font-headline-md font-extrabold text-on-surface uppercase tracking-tighter">Panda Shop</span>
+</a>
+<div class="hidden md:flex space-x-8 items-center h-full">
+<a class="text-secondary hover:text-primary transition-colors h-full flex items-center text-[14px] font-label-mono relative nav-link-hover duration-200 uppercase" href="index.html">Inicio</a>
+<a class="text-secondary hover:text-primary transition-colors h-full flex items-center text-[14px] font-label-mono relative nav-link-hover duration-200 uppercase" href="tienda.html">Tienda</a>
+<a class="text-secondary hover:text-primary transition-colors h-full flex items-center text-[14px] font-label-mono relative nav-link-hover duration-200 uppercase" href="portafolio.html">Portafolio</a>
+<a class="text-secondary hover:text-primary transition-colors h-full flex items-center text-[14px] font-label-mono relative nav-link-hover duration-200 uppercase" href="contacto.html">Contacto</a>
+</div>
+<div class="flex items-center gap-stack-sm h-full">
+<a class="hidden md:flex bg-transparent text-primary border-2 border-primary px-4 py-2 font-label-mono text-[14px] uppercase tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 neo-shadow neo-shadow-active" href="https://wa.me/584129796502" target="_blank">WhatsApp</a>
+<button class="p-2 text-primary hover:text-primary-fixed-dim transition-colors rounded-none flex items-center justify-center h-10 w-10">
+<span class="material-symbols-outlined">shopping_bag</span>
+</button>
+<button class="p-2 text-primary hover:text-primary-fixed-dim transition-colors rounded-none flex items-center justify-center h-10 w-10">
+<span class="material-symbols-outlined">person</span>
+</button>
+<button class="md:hidden p-2 text-primary hover:bg-surface-container-low rounded-none" id="mobile-menu-btn"><span class="material-symbols-outlined">menu</span></button>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative min-h-[90vh] flex items-center px-margin-mobile md:px-margin-desktop py-stack-lg max-w-container-max-width mx-auto overflow-hidden pt-24 bg-background">
+<!-- Paint Splash Abstract Background -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-80 z-0">
+<svg class="w-full h-full max-w-[1200px]" preserveaspectratio="xMidYMid slice" viewbox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+<path d="M150,300 Q200,100 400,200 T650,400 Q750,550 500,500 T150,300 Z" fill="#9000de" opacity="0.4" style="filter: blur(80px);"></path>
+<path d="M250,400 Q300,200 500,250 T750,300 Q850,450 600,450 T250,400 Z" fill="#e3b5ff" opacity="0.3" style="filter: blur(60px);"></path>
+<path d="M100,250 C250,200 450,350 700,200 C680,230 480,400 200,280 Z" fill="#a020f0" opacity="0.8"></path>
+</svg>
+</div>
+<div id="hero-content" class="grid grid-cols-1 md:grid-cols-12 gap-gutter w-full relative z-10 opacity-0 transition-opacity duration-500">
+<!-- Text and Logo -->
+<div class="col-span-1 md:col-span-7 flex flex-col justify-center gap-8 order-2 md:order-1 mt-12 md:mt-0">
+<h1 id="hero-title-display" class="font-headline-lg-mobile md:font-headline-xl text-headline-lg-mobile md:text-headline-xl uppercase text-on-surface glitch-hover break-words">
+        Llevamos tus ideas al <span class="text-primary-fixed-dim italic px-2 bg-surface-container-highest border border-primary neo-shadow neo-shadow-active inline-block transform -rotate-2">siguiente</span> nivel
+    </h1>
+<p id="hero-subtitle-display" class="font-body-lg text-body-lg text-secondary max-w-lg border-l-4 border-primary pl-4 py-2 bg-surface-container-low/50 backdrop-blur-sm">
+        Transformamos tu creatividad en realidad. Personaliza camisetas, suéteres y tazas con calidad premium y un estilo urbano único.
+    </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<a id="hero-cta-display" class="bg-primary text-on-primary font-headline-md text-[18px] uppercase px-8 py-4 neo-shadow neo-shadow-active hover:translate-y-1 hover:translate-x-1 hover:shadow-none transition-all duration-200 inline-flex items-center gap-3" href="https://wa.me/584129796502" target="_blank">
+            Pide el tuyo al DM
+            <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Image breaking out -->
+<div class="col-span-1 md:col-span-5 relative order-1 md:order-2 flex justify-center items-center">
+<!-- Overlapping Frame Effect -->
+<div class="absolute inset-0 bg-surface-dim border-2 border-primary transform rotate-3 scale-95 z-0 translate-x-4 translate-y-4"></div>
+<div class="absolute inset-0 bg-surface-variant transform -rotate-2 scale-95 z-0 -translate-x-4 -translate-y-4 opacity-50 mix-blend-screen"></div>
+<div class="relative w-full aspect-[3/4] border-2 border-primary-fixed-dim bg-surface-container overflow-hidden z-10 group">
+<img loading="lazy" id="hero-image-display" alt="Hero Mockup" class="w-full h-full object-cover mix-blend-luminosity group-hover:scale-105 transition-transform duration-700 " src="https://lh3.googleusercontent.com/aida-public/AB6AXuClNfHKYuL8mW8KZOvEJevF-V0S7mn_HXqGSV9yrf0h4ffWfR2H_X-Nyr6sTntp9QPJfi7AgVLc0cILtR9jRd4xnyqN-oIuf6Nq7SiZpgVim1mQrWETQTobiYVAMASif75UuMywyj9S_dXCBIV80hQzwhkMCTgHQa1XjNESPuPNGQinqJ2UA2bSgyhsL-PSr2qLQ7rEHOR7FOAmxBmXUdbD3Vol01e-pPVgGZyiDaUoRGKMcr-2aY4zwetFsPky8DXm32f5NHy8_0o"/>
+<!-- Floating Custom badge -->
+<div class="absolute bottom-4 left-4 bg-background border border-primary px-3 py-1 font-label-mono text-[14px] text-primary uppercase">
+            100% CUSTOM
+        </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Marquee Divider -->
+<div class="w-full bg-primary py-3 overflow-hidden border-y-2 border-on-surface flex items-center">
+<div class="whitespace-nowrap flex font-headline-md text-[20px] text-on-primary uppercase tracking-widest animate-marquee">
+<span class="px-8">STREETWEAR NOIR</span>
+<span class="px-8 material-symbols-outlined" style="font-size: 20px;">close</span>
+<span class="px-8">CULTURA URBANA</span>
+<span class="px-8 material-symbols-outlined" style="font-size: 20px;">close</span>
+<span class="px-8">BRUTALISMO DIGITAL</span>
+<span class="px-8 material-symbols-outlined" style="font-size: 20px;">close</span>
+<span class="px-8">DISEÑO EXCLUSIVO</span>
+<span class="px-8 material-symbols-outlined" style="font-size: 20px;">close</span>
+<!-- Duplicate for seamless loop -->
+<span class="px-8">STREETWEAR NOIR</span>
+<span class="px-8 material-symbols-outlined" style="font-size: 20px;">close</span>
+<span class="px-8">CULTURA URBANA</span>
+<span class="px-8 material-symbols-outlined" style="font-size: 20px;">close</span>
+<span class="px-8">BRUTALISMO DIGITAL</span>
+<span class="px-8 material-symbols-outlined" style="font-size: 20px;">close</span>
+<span class="px-8">DISEÑO EXCLUSIVO</span>
+<span class="px-8 material-symbols-outlined" style="font-size: 20px;">close</span>
+</div>
+</div>
+<!-- Featured Categories -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container-low border-b-2 border-primary">
+<div class="max-w-container-max-width mx-auto">
+<div class="flex justify-between items-end mb-16 border-b-2 border-primary pb-4">
+<h2 class="text-headline-md font-headline-md text-on-surface uppercase tracking-tighter" id="feat-title">Nuestros Lienzos</h2>
+<a class="text-[14px] font-label-mono text-primary font-bold hover:text-primary-fixed-dim uppercase tracking-wider group flex items-center gap-1 transition-colors duration-300" href="tienda.html">
+                    Ver todo 
+                    <span class="material-symbols-outlined text-sm transform group-hover:translate-x-1 transition-transform duration-300">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter" id="featured-categories-grid">
+<!-- Loaded dynamically via JS -->
+</div>
+</div>
+</section>
+<!-- How it Works -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-background border-b-2 border-primary" id="customizar">
+<div class="max-w-container-max-width mx-auto">
+<div class="text-center mb-16 border-b-2 border-primary pb-8">
+<h2 class="text-headline-md font-headline-md text-on-surface mb-4 uppercase tracking-tighter" id="proc-title">El Proceso Creativo</h2>
+<p class="text-body-md font-body-md text-secondary max-w-2xl mx-auto border-l-4 border-primary pl-4 py-2 bg-surface-container-low/50 inline-block text-left" id="proc-subtitle">De la idea a la calle en tres simples pasos. Sin complicaciones, pura creatividad.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter relative" id="creative-process-grid">
+<!-- Connecting Line (Desktop) -->
+<div class="hidden md:block absolute top-1/2 left-1/6 right-1/6 h-[2px] bg-primary -translate-y-1/2 z-0"></div>
+<!-- Loaded dynamically via JS -->
+</div>
+</div>
+</section>
+<!-- Creative Portfolio -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container-low border-b-2 border-primary" id="portfolio">
+<div class="max-w-container-max-width mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6 border-b-2 border-primary pb-4">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface mb-2 uppercase tracking-tighter">Portafolio Vivo</h2>
+<p class="text-body-md font-body-md text-secondary uppercase tracking-wider text-sm">Inspiración de la comunidad Panda Shop.</p>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-6 h-auto md:h-[700px]" id="portfolio-grid">
+<!-- Loaded dynamically via JS -->
+</div>
+</div>
+</section>
+<!-- Testimonials Section (New) -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-background border-b-2 border-primary" id="opiniones">
+<div class="max-w-container-max-width mx-auto">
+<div class="text-center mb-16 border-b-2 border-primary pb-8">
+<h2 class="text-headline-md md:text-headline-lg-mobile font-headline-md md:font-headline-lg-mobile text-on-surface mb-4 tracking-tighter uppercase glitch-hover">Lo que dicen de nosotros</h2>
+<p class="text-body-lg font-body-lg text-secondary max-w-xl mx-auto border-l-4 border-primary pl-4 py-2 bg-surface-container-low/50 inline-block text-left">Calidad comprobada por nuestra comunidad creativa.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Testimonial 1 -->
+<div class="bg-surface-container p-8 border-2 border-primary neo-shadow neo-shadow-active hover:-translate-y-1 hover:-translate-x-1 hover:shadow-none transition-all duration-200">
+<div class="flex items-center gap-1 text-primary mb-4">
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface mb-6 italic border-l-2 border-primary pl-4">"¡Excelente calidad en la impresión! Mandé a hacer unas hoodies para mi marca y el bordado quedó intacto tras varias lavadas."</p>
+<div class="flex items-center gap-4 pt-4 border-t border-surface-variant">
+<div class="w-10 h-10 bg-primary text-on-primary flex items-center justify-center font-bold font-headline-md">C</div>
+<div>
+<h4 class="text-[14px] font-bold text-on-surface uppercase tracking-wider">Carlos Pérez</h4>
+<p class="text-[10px] text-primary uppercase">Emprendedor</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="bg-surface-container p-8 border-2 border-primary neo-shadow neo-shadow-active hover:-translate-y-1 hover:-translate-x-1 hover:shadow-none transition-all duration-200">
+<div class="flex items-center gap-1 text-primary mb-4">
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface mb-6 italic border-l-2 border-primary pl-4">"El personalizador en la web me encantó. Pude subir mi logo y ver exactamente cómo quedaría en la taza. El envío fue súper rápido."</p>
+<div class="flex items-center gap-4 pt-4 border-t border-surface-variant">
+<div class="w-10 h-10 bg-primary-fixed-dim text-on-primary flex items-center justify-center font-bold font-headline-md">M</div>
+<div>
+<h4 class="text-[14px] font-bold text-on-surface uppercase tracking-wider">María Rodríguez</h4>
+<p class="text-[10px] text-primary uppercase">Diseñadora Freelance</p>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="bg-surface-container p-8 border-2 border-primary neo-shadow neo-shadow-active hover:-translate-y-1 hover:-translate-x-1 hover:shadow-none transition-all duration-200">
+<div class="flex items-center gap-1 text-primary mb-4">
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+<span class="material-symbols-outlined" data-weight="fill">star</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface mb-6 italic border-l-2 border-primary pl-4">"Compré las tote bags ecológicas para un evento corporativo y fueron la sensación. El material premium se nota a leguas."</p>
+<div class="flex items-center gap-4 pt-4 border-t border-surface-variant">
+<div class="w-10 h-10 bg-secondary text-on-secondary flex items-center justify-center font-bold font-headline-md">A</div>
+<div>
+<h4 class="text-[14px] font-bold text-on-surface uppercase tracking-wider">Andrés G.</h4>
+<p class="text-[10px] text-primary uppercase">Productor de Eventos</p>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Formulario para dejar reseña -->
+<div class="mt-20 max-w-2xl mx-auto bg-surface-container border border-primary/20 p-8 relative overflow-hidden group">
+    <!-- Glow effect -->
+    <div class="absolute inset-0 bg-primary/5 blur-xl -z-10 group-hover:bg-primary/10 transition-colors duration-500"></div>
+    
+    <div class="text-center mb-8">
+        <h3 class="text-title-lg font-display text-on-surface uppercase tracking-wider mb-2">Déjanos tu Reseña</h3>
+        <p class="text-body-md text-secondary">¿Qué tal te pareció nuestro servicio? Tu opinión nos ayuda a mejorar.</p>
+    </div>
+    
+    <form id="public-review-form" class="flex flex-col gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div>
+                <label class="block text-[14px] font-bold text-on-surface uppercase tracking-wider mb-2">Tu Nombre *</label>
+                <input type="text" id="pr-name" class="w-full bg-[#000000] border-2 border-surface-variant focus:border-primary text-on-surface p-3 outline-none transition-colors" required placeholder="Ej. Ana G.">
+            </div>
+            <div>
+                <label class="block text-[14px] font-bold text-on-surface uppercase tracking-wider mb-2">Rol / Profesión</label>
+                <input type="text" id="pr-role" class="w-full bg-[#000000] border-2 border-surface-variant focus:border-primary text-on-surface p-3 outline-none transition-colors" placeholder="Ej. Diseñadora">
+            </div>
+        </div>
+        
+        <div>
+            <label class="block text-[14px] font-bold text-on-surface uppercase tracking-wider mb-2">Calificación *</label>
+            <div class="flex items-center gap-2 text-surface-variant cursor-pointer" id="pr-stars-container">
+                <span class="material-symbols-outlined text-3xl hover:text-primary transition-colors star-select" data-val="1">star</span>
+                <span class="material-symbols-outlined text-3xl hover:text-primary transition-colors star-select" data-val="2">star</span>
+                <span class="material-symbols-outlined text-3xl hover:text-primary transition-colors star-select" data-val="3">star</span>
+                <span class="material-symbols-outlined text-3xl hover:text-primary transition-colors star-select" data-val="4">star</span>
+                <span class="material-symbols-outlined text-3xl hover:text-primary transition-colors star-select" data-val="5">star</span>
+            </div>
+            <input type="hidden" id="pr-stars" value="5" required>
+        </div>
+        
+        <div>
+            <label class="block text-[14px] font-bold text-on-surface uppercase tracking-wider mb-2">Comentario *</label>
+            <textarea id="pr-text" class="w-full bg-[#000000] border-2 border-surface-variant focus:border-primary text-on-surface p-3 outline-none transition-colors resize-none h-24" required placeholder="Cuentanos tu experiencia..."></textarea>
+        </div>
+        
+        <button type="submit" class="w-full bg-primary text-on-primary py-4 font-headline-md uppercase tracking-widest hover:bg-primary/90 transition-colors mt-2 neo-shadow neo-shadow-active flex justify-center items-center gap-2">
+            Enviar Reseña <span class="material-symbols-outlined">send</span>
+        </button>
+
+        <div id="pr-success-msg" class="hidden mt-4 p-4 bg-[#4CAF50]/10 border border-[#4CAF50]/30 text-[#4CAF50] text-center font-bold">
+            ¡Gracias! Tu reseña ha sido enviada y está en espera de moderación.
+        </div>
+    </form>
+</div>
+</div>
+</section>
+<!-- Social CTA Section -->
+<section class="py-24 px-margin-mobile md:px-margin-desktop bg-surface-container-low" id="contacto">
+<div class="max-w-container-max-width mx-auto flex flex-col items-center text-center">
+<span class="material-symbols-outlined text-headline-lg-mobile text-primary mb-6">photo_camera</span>
+<h2 id="social-title-display" class="text-headline-md md:text-headline-lg-mobile font-headline-md md:font-headline-lg-mobile text-on-surface mb-4 tracking-tighter uppercase glitch-hover">Únete a la Cultura</h2>
+<p id="social-subtitle-display" class="text-body-lg font-body-lg text-secondary max-w-xl mb-10 border-l-4 border-primary pl-4 py-2 bg-surface-container/50">Descubre nuestros últimos trabajos, detrás de escena y promociones exclusivas.</p>
+<a id="social-cta-display" class="inline-flex items-center gap-3 bg-transparent border-2 border-primary text-primary px-8 py-4 font-headline-md text-[18px] uppercase tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 mb-16 group neo-shadow neo-shadow-active" href="https://instagram.com/pandashopetg" target="_blank">
+                    Síguenos en Instagram @pandashopetg
+                    <span class="material-symbols-outlined text-lg transform group-hover:rotate-45 transition-transform duration-300">arrow_outward</span>
+</a>
+<!-- Instagram Carousel -->
+<div class="relative w-full max-w-container-max-width mx-auto group/carousel">
+    <!-- Botón Izquierdo -->
+    <button id="scroll-left-btn" class="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-20 bg-surface-container-high/80 backdrop-blur-sm text-primary p-3 rounded-none border border-primary/30 opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 hover:bg-primary hover:text-on-primary shadow-lg" aria-label="Desplazar a la izquierda">
+        <span class="material-symbols-outlined">chevron_left</span>
+    </button>
+
+    <div id="social-carousel-grid" class="flex overflow-x-auto gap-4 snap-x snap-mandatory scrollbar-hide py-4 w-full no-scrollbar px-margin-mobile md:px-margin-desktop" style="scrollbar-width: none; -ms-overflow-style: none;">
+        <!-- Fallback / Default images if none uploaded -->
+        <a class="flex-shrink-0 w-[280px] md:w-[320px] snap-center block group relative overflow-hidden border-2 border-surface-variant hover:border-primary transition-colors duration-300 z-10 bg-surface-dim" href="#">
+            <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors duration-300 z-10 flex items-center justify-center mix-blend-screen">
+                <span class="material-symbols-outlined text-on-surface opacity-0 group-hover:opacity-100 transform scale-50 group-hover:scale-100 transition-all duration-300 text-4xl font-bold">favorite</span>
+            </div>
+            <img loading="lazy" alt="Insta 1" class="aspect-square object-cover w-full h-full transition-all duration-500 " src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpG6mfZ1NqzJ4Sob6160eYv6Cnj2VbV-WYAKhJ5XWlCA9eyaIsEHzNUm8yEsZ1FLJOJ2oQp-CEp76fsl2uUletxdmI3ZOV5HjoEa3LtA01WgsddOoCjtUhivuWnEU6srQ8MCqWYV2_o8BXAZ0SY9QF6er_N1nKbvjnocuqs074GjKazqNZEBnQtxfWkIdYCo7ZuouHh7pvYOu8sSiUD32wSg0EPWbz06E9YiV04fh_GOubRhJTlptN32zV12mRnli7UA6lqIJqHWE"/>
+        </a>
+        <a class="flex-shrink-0 w-[280px] md:w-[320px] snap-center block group relative overflow-hidden border-2 border-surface-variant hover:border-primary transition-colors duration-300 z-10 bg-surface-dim" href="#">
+            <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors duration-300 z-10 flex items-center justify-center mix-blend-screen">
+                <span class="material-symbols-outlined text-on-surface opacity-0 group-hover:opacity-100 transform scale-50 group-hover:scale-100 transition-all duration-300 text-4xl font-bold">favorite</span>
+            </div>
+            <img loading="lazy" alt="Insta 2" class="aspect-square object-cover w-full h-full transition-all duration-500 " src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP87Y-kG6hnhz8twR11T_hcN-C9H-frSGOoe63LwYKwiERL_uHwFx0-kDbHx7b9v6bpb-TAV4HXnqSytBo2sIXHjQA3Qu0twC3nMka3QKzhPUxQaZHbO4ujU3dR3R2R6i-AyjVTd-iYGRBPNrOtWBGeYcOL6GeIpg95z1yMIu_tCrrshB3j5dpEodTULS47akMEs_BzzU0YZNVlMY9SMkZf_m_fyB696eVNp9LCBP4tqHmYgLGYgmKZ28vHyojQQZq_CMkIVZR57Y"/>
+        </a>
+        <a class="flex-shrink-0 w-[280px] md:w-[320px] snap-center block group relative overflow-hidden border-2 border-surface-variant hover:border-primary transition-colors duration-300 z-10 bg-surface-dim" href="#">
+            <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors duration-300 z-10 flex items-center justify-center mix-blend-screen">
+                <span class="material-symbols-outlined text-on-surface opacity-0 group-hover:opacity-100 transform scale-50 group-hover:scale-100 transition-all duration-300 text-4xl font-bold">favorite</span>
+            </div>
+            <img loading="lazy" alt="Insta 3" class="aspect-square object-cover w-full h-full transition-all duration-500 " src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLshSPROCyXMk5v90v3wa4dvtMeawwMEgKhSuCuRqLOeoWdpJoN7VzSQY5ra4Helk-yvyIdGuAEeQonWdtjpzAuTtA92hssIv_B3zyi0lRHwSL93z95Aq1W8eWpbCvKWquR7Bwdez0H0QSTFx2-M4spbRTu9TZCZJ7F3DjxQKscIF6wf2gPMSnAEQsAz3VSIhD8M-x3PuJc2XuScVi53CZXtULlQ25tJH420f2fyhJJ6AxtaEpKGcKJpngUFd8iELn-RvDyhdPRX8"/>
+        </a>
+        <a class="flex-shrink-0 w-[280px] md:w-[320px] snap-center block group relative overflow-hidden border-2 border-surface-variant hover:border-primary transition-colors duration-300 z-10 bg-surface-dim" href="#">
+            <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors duration-300 z-10 flex items-center justify-center mix-blend-screen">
+                <span class="material-symbols-outlined text-on-surface opacity-0 group-hover:opacity-100 transform scale-50 group-hover:scale-100 transition-all duration-300 text-4xl font-bold">favorite</span>
+            </div>
+            <img loading="lazy" alt="Insta 4" class="aspect-square object-cover w-full h-full transition-all duration-500 " src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSHLou1ivas6FdkzhAQjggvOZXB5SWpC3IUkxxs51V09UJMCGIoUDaO2JezfjFILisvklzNsK7JcQxdWtj2dg6g10U555m_WoFsLTb7mJ2hm8QtD23Uf5v9tIF7aJIy8S6-OJytI7esPforhdQyov4pKJkckVGrCHvswOELPWGRxQNTR788qma5vilYPvWhTvcfingdmYlGpugXVaoIyRGUpua-Jl4nEkwf_v8esxMxreCn-GZDRpfANBbCgoaHir7enINhW1YVrc"/>
+        </a>
+    </div>
+
+    <!-- Botón Derecho -->
+    <button id="scroll-right-btn" class="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-20 bg-surface-container-high/80 backdrop-blur-sm text-primary p-3 rounded-none border border-primary/30 opacity-0 group-hover/carousel:opacity-100 transition-opacity duration-300 hover:bg-primary hover:text-on-primary shadow-lg" aria-label="Desplazar a la derecha">
+        <span class="material-symbols-outlined">chevron_right</span>
+    </button>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const leftBtn = document.getElementById('scroll-left-btn');
+        const rightBtn = document.getElementById('scroll-right-btn');
+        const grid = document.getElementById('social-carousel-grid');
+        
+        if(leftBtn && rightBtn && grid) {
+            leftBtn.addEventListener('click', () => {
+                grid.scrollBy({ left: -320, behavior: 'smooth' });
+            });
+            rightBtn.addEventListener('click', () => {
+                grid.scrollBy({ left: 320, behavior: 'smooth' });
+            });
+        }
+    });
+</script>
+<style>
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+</style>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full mt-20 bg-surface-container-lowest dark:bg-surface-container-lowest border-t-4 border-primary grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop py-16">
+<div class="col-span-1 md:col-span-4 flex items-center gap-4 mb-8">
+<img alt="Panda Shop Logo" class="h-16 w-auto object-contain object-left" src="/uploads/logo.png"/>
+<div class="font-headline-md text-headline-md font-extrabold text-on-surface uppercase tracking-tighter">
+            PANDA SHOP
+        </div>
+</div>
+<div class="flex flex-col gap-4 font-label-mono text-[14px]">
+<span class="text-primary font-bold uppercase tracking-wider mb-2">Contacto</span>
+<a class="text-secondary hover:text-primary hover:underline transition-all opacity-80 hover:opacity-100 uppercase" href="https://wa.me/584129796502">WhatsApp Catalog</a>
+<a class="text-secondary hover:text-primary hover:underline transition-all opacity-80 hover:opacity-100 uppercase" href="https://instagram.com/pandashopetg">Instagram @pandashopetg</a>
+</div>
+<div class="flex flex-col gap-4 font-label-mono text-[14px]">
+<span class="text-primary font-bold uppercase tracking-wider mb-2">Legal</span>
+<a class="text-secondary hover:text-primary hover:underline transition-all opacity-80 hover:opacity-100 uppercase" href="#">Términos y Condiciones</a>
+<a class="text-secondary hover:text-primary hover:underline transition-all opacity-80 hover:opacity-100 uppercase" href="#">Política de Privacidad</a>
+</div>
+<div class="col-span-1 md:col-span-2 flex flex-col justify-end mt-8 md:mt-0 font-body-md text-body-md text-secondary opacity-80 max-w-sm md:ml-auto">
+            Urban Craftsmanship &amp; Design. Llevamos tus ideas al siguiente nivel con calidad premium.
+        </div>
+<div class="col-span-1 md:col-span-4 mt-8 pt-8 border-t-2 border-surface-variant font-body-md text-body-md text-secondary uppercase tracking-wider text-sm">
+            © 2024 PANDA SHOP. ALL RIGHTS RESERVED.
+        </div>
+</footer>
+<!-- Mobile Menu -->
+<div id="mobile-menu" style="display:none;position:fixed;top:72px;left:0;right:0;bottom:0;background:#000000;z-index:49;padding:32px 20px;flex-direction:column;gap:16px;">
+<a href="index.html" style="font-family:Montserrat,sans-serif;font-size:20px;font-weight:700;color:#e2e2e2;padding:16px 0;border-bottom:2px solid #353535;text-transform:uppercase;">Inicio</a>
+<a href="tienda.html" style="font-family:Montserrat,sans-serif;font-size:20px;font-weight:700;color:#e2e2e2;padding:16px 0;border-bottom:2px solid #353535;text-transform:uppercase;">Tienda</a>
+<a href="portafolio.html" style="font-family:Montserrat,sans-serif;font-size:20px;font-weight:700;color:#e2e2e2;padding:16px 0;border-bottom:2px solid #353535;text-transform:uppercase;">Portafolio</a>
+<a href="contacto.html" style="font-family:Montserrat,sans-serif;font-size:20px;font-weight:700;color:#e2e2e2;padding:16px 0;border-bottom:2px solid #353535;text-transform:uppercase;">Contacto</a>
+<a href="https://wa.me/584129796502" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:2px solid #e3b5ff;color:#e3b5ff;padding:14px 24px;font-weight:600;font-size:14px;margin-top:16px;text-decoration:none;text-transform:uppercase;box-shadow:4px 4px 0px 0px #a020f0;" target="_blank">WhatsApp</a>
+</div>
+<script src="js/main.js"></script>
+<script src="js/cart.js"></script>
+<script>
+    // Dynamic Homepage Content Loader
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const res = await fetch('/api/homepage?t=' + Date.now());
+            const data = await res.json();
+
+            // Update Hero Section
+            if (data.hero) {
+                const h1 = document.getElementById('hero-title-display');
+                const p = document.getElementById('hero-subtitle-display');
+                const ctaBtn = document.getElementById('hero-cta-display');
+                const heroImg = document.getElementById('hero-image-display');
+                if (h1 && data.hero.title) h1.innerHTML = data.hero.title.replace('siguiente', '<span class="text-primary-fixed-dim italic px-2 bg-surface-container-highest border border-primary neo-shadow neo-shadow-active inline-block transform -rotate-2">siguiente</span>');
+                if (p && data.hero.subtitle) p.textContent = data.hero.subtitle;
+                if (ctaBtn && data.hero.ctaText) {
+                    ctaBtn.innerHTML = data.hero.ctaText + ' <span class="material-symbols-outlined">arrow_forward</span>';
+                }
+                if (ctaBtn && data.hero.ctaUrl) ctaBtn.href = data.hero.ctaUrl;
+                if (heroImg && data.hero.imageUrl) heroImg.src = data.hero.imageUrl;
+            }
+
+            // Reveal hero after data is loaded
+            const heroContent = document.getElementById('hero-content');
+            if (heroContent) heroContent.classList.remove('opacity-0');
+
+            // Update Testimonials
+            if (data.testimonials && data.testimonials.length > 0) {
+                const grid = document.querySelector('#opiniones .grid');
+                if (grid) {
+                    grid.innerHTML = '';
+                    const colors = ['bg-primary text-on-primary', 'bg-primary-fixed-dim text-on-primary', 'bg-secondary text-on-secondary'];
+                    data.testimonials.forEach((t, i) => {
+                        const starsHTML = Array(t.stars || 5).fill('<span class="material-symbols-outlined" style="font-variation-settings:\'FILL\' 1">star</span>').join('');
+                        const colorClass = colors[i % colors.length];
+                        grid.innerHTML += `
+                            <div class="bg-surface-container p-8 border-2 border-primary neo-shadow neo-shadow-active hover:-translate-y-1 hover:-translate-x-1 hover:shadow-none transition-all duration-200">
+                                <div class="flex items-center gap-1 text-primary mb-4">
+                                    ${starsHTML}
+                                </div>
+                                <p class="text-body-md font-body-md text-on-surface mb-6 italic border-l-2 border-primary pl-4">"${t.text}"</p>
+                                <div class="flex items-center gap-4 pt-4 border-t border-surface-variant">
+                                    <div class="w-10 h-10 ${colorClass} flex items-center justify-center font-bold font-headline-md">${t.initial || '?'}</div>
+                                    <div>
+                                        <h4 class="text-[14px] font-bold text-on-surface uppercase tracking-wider">${t.name}</h4>
+                                        <p class="text-[10px] text-primary uppercase">${t.role}</p>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                }
+            }
+
+            // Update Featured Categories
+            if (data.featuredCategories) {
+                const title = document.getElementById('feat-title');
+                if (title && data.featuredCategories.title) title.textContent = data.featuredCategories.title;
+                
+                const grid = document.getElementById('featured-categories-grid');
+                if (grid && data.featuredCategories.categories) {
+                    grid.innerHTML = '';
+                    data.featuredCategories.categories.forEach((cat, index) => {
+                        const rot = index % 2 === 0 ? 'rotate-1' : '-rotate-1';
+                        grid.innerHTML += `
+                            <a class="group block relative overflow-visible bg-transparent transition-all duration-300 hover:-translate-y-2 mt-4" href="${cat.link}">
+                                <div class="aspect-[3/4] relative overflow-hidden bg-surface-container border-2 border-primary neo-shadow neo-shadow-active transition-shadow duration-300 hover:shadow-none group-hover:translate-x-1 group-hover:translate-y-1 transform ${rot}">
+                                    <div class="w-full h-full relative transition-all duration-500">
+                                        <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors duration-500 z-10 mix-blend-screen"></div>
+                                        <img loading="lazy" alt="${cat.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 " src="${cat.image}"/>
+                                    </div>
+                                    <div class="absolute bottom-4 left-4 right-4 bg-background border border-primary px-4 py-2 z-20">
+                                        <h3 class="font-headline-md text-lg md:text-xl text-primary uppercase tracking-tighter truncate">${cat.title}</h3>
+                                    </div>
+                                </div>
+                            </a>
+                        `;
+                    });
+                }
+            }
+
+            // Update Creative Process
+            if (data.creativeProcess) {
+                const title = document.getElementById('proc-title');
+                const sub = document.getElementById('proc-subtitle');
+                if (title && data.creativeProcess.title) title.textContent = data.creativeProcess.title;
+                if (sub && data.creativeProcess.subtitle) sub.textContent = data.creativeProcess.subtitle;
+
+                const grid = document.getElementById('creative-process-grid');
+                if (grid && data.creativeProcess.steps) {
+                    grid.innerHTML = '<div class="hidden md:block absolute top-1/2 left-[10%] right-[10%] h-[2px] bg-primary -translate-y-1/2 z-0"></div>';
+                    data.creativeProcess.steps.forEach((step, idx) => {
+                        grid.innerHTML += `
+                            <div class="relative z-10 flex flex-col items-center text-center p-8 bg-surface-container border-2 border-primary neo-shadow neo-shadow-active hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-200 mt-4">
+                                <div class="w-16 h-16 bg-primary text-on-primary flex items-center justify-center font-headline-md text-2xl mb-6 transform -rotate-3 border border-on-surface shrink-0">
+                                    ${idx + 1}
+                                </div>
+                                <h3 class="font-headline-md text-lg md:text-xl text-on-surface mb-4 uppercase tracking-wider">${step.title}</h3>
+                                <p class="text-body-md font-body-md text-secondary leading-relaxed">${step.description}</p>
+                            </div>
+                        `;
+                    });
+                }
+            }
+
+            // Update Social CTA
+            if (data.socialCta) {
+                const ctaTitle = document.getElementById('social-title-display');
+                const ctaSubtitle = document.getElementById('social-subtitle-display');
+                const instaLink = document.getElementById('social-cta-display');
+                if (ctaTitle && data.socialCta.title) ctaTitle.textContent = data.socialCta.title;
+                if (ctaSubtitle && data.socialCta.subtitle) ctaSubtitle.textContent = data.socialCta.subtitle;
+                if (instaLink && data.socialCta.instagramUrl) {
+                    instaLink.href = data.socialCta.instagramUrl;
+                    instaLink.innerHTML = `Síguenos en Instagram ${data.socialCta.instagramHandle || ''} <span class="material-symbols-outlined text-lg transform group-hover:rotate-45 transition-transform duration-300">arrow_outward</span>`;
+                }
+
+                // Inject carousel images if they exist
+                const carousel = document.getElementById('social-carousel-grid');
+                if (carousel && data.socialCta.carouselImages && data.socialCta.carouselImages.length > 0) {
+                    carousel.innerHTML = '';
+                    data.socialCta.carouselImages.forEach((imgUrl, i) => {
+                        carousel.innerHTML += `
+                            <a class="flex-shrink-0 w-[280px] md:w-[320px] snap-center block group relative overflow-hidden border-2 border-surface-variant hover:border-primary transition-colors duration-300 z-10 bg-surface-dim" href="#">
+                                <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 transition-colors duration-300 z-10 flex items-center justify-center mix-blend-screen">
+                                    <span class="material-symbols-outlined text-on-surface opacity-0 group-hover:opacity-100 transform scale-50 group-hover:scale-100 transition-all duration-300 text-4xl font-bold">favorite</span>
+                                </div>
+                                <img loading="lazy" alt="Social Image ${i+1}" class="aspect-square object-cover w-full h-full transition-all duration-500 " src="${imgUrl}"/>
+                            </a>
+                        `;
+                    });
+                }
+            }
+        } catch (err) {
+            console.log('Homepage API not available, using static content');
+            // Still reveal hero with fallback content
+            const heroContent = document.getElementById('hero-content');
+            if (heroContent) heroContent.classList.remove('opacity-0');
+        }
+
+        // Fetch Portfolio
+        try {
+            const res = await fetch('/api/portfolio?t=' + Date.now());
+            const portfolio = await res.json();
+            const grid = document.getElementById('portfolio-grid');
+            if (grid && portfolio.length > 0) {
+                grid.innerHTML = '';
+                portfolio.slice(0, 4).forEach((p, i) => {
+                    if (i === 0) {
+                        grid.innerHTML += `
+                            <div class="md:col-span-2 md:row-span-2 relative overflow-hidden group bg-surface-container border-2 border-primary h-full min-h-[400px] transition-all duration-300">
+                            <img loading="lazy" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-105 cursor-pointer " src="${p.image}" onclick="openLightbox('${p.image}')"/>
+                            <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 mix-blend-screen transition-colors duration-300"></div>
+                            <div class="absolute bottom-6 left-6 p-4 bg-background border-l-4 border-primary shadow-sm min-w-[200px] z-10">
+                            <span class="block text-on-surface font-headline-md mb-2 leading-tight uppercase tracking-tighter">${p.title}</span>
+                            <span class="inline-block text-primary text-sm font-label-mono font-bold uppercase tracking-widest">${p.tag}</span>
+                            </div>
+                            </div>
+                        `;
+                    } else {
+                        grid.innerHTML += `
+                            <div class="relative overflow-hidden group bg-surface-container border-2 border-primary h-full min-h-[250px] transition-all duration-300 ${i === 3 ? 'md:col-span-2' : ''}">
+                            <img loading="lazy" alt="${p.title}" class="w-full h-full object-cover transition-transform duration-[2s] group-hover:scale-105 cursor-pointer " src="${p.image}" onclick="openLightbox('${p.image}')"/>
+                            <div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/20 mix-blend-screen transition-colors duration-300"></div>
+                            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center bg-background/80 backdrop-blur-sm z-10 p-4 text-center">
+                            <span class="text-on-surface font-headline-md text-xl text-headline-md text-xl mb-4 uppercase tracking-tighter">${p.title}</span>
+                            <button class="bg-transparent border-2 border-primary text-primary px-4 py-2 uppercase font-label-mono tracking-wider transform translate-y-4 group-hover:translate-y-0 transition-all duration-300 hover:bg-primary hover:text-on-primary">
+                            Ver Proyecto
+                            </button>
+                            </div>
+                            </div>
+                        `;
+                    }
+                });
+            }
+        } catch(e) { console.error('Portfolio API error', e); }
+
+        // Logic for Public Review Form
+        const stars = document.querySelectorAll('.star-select');
+        const starsContainer = document.getElementById('pr-stars-container');
+        const starsInput = document.getElementById('pr-stars');
+        
+        function fillStars(upToVal) {
+            stars.forEach(s => {
+                if (parseInt(s.dataset.val) <= upToVal) {
+                    s.classList.add('text-primary');
+                    s.classList.remove('text-surface-variant');
+                    s.setAttribute('data-weight', 'fill');
+                } else {
+                    s.classList.remove('text-primary');
+                    s.classList.add('text-surface-variant');
+                    s.removeAttribute('data-weight');
+                }
+            });
+        }
+
+        stars.forEach(star => {
+            // Click to lock value
+            star.addEventListener('click', (e) => {
+                const val = parseInt(e.target.dataset.val);
+                starsInput.value = val;
+                fillStars(val);
+            });
+            // Hover to preview
+            star.addEventListener('mouseenter', (e) => {
+                const val = parseInt(e.target.dataset.val);
+                fillStars(val);
+            });
+        });
+
+        // Reset to locked value when mouse leaves the container
+        if (starsContainer) {
+            starsContainer.addEventListener('mouseleave', () => {
+                fillStars(parseInt(starsInput.value));
+            });
+        }
+
+        // Initial render (default 5)
+        fillStars(5);
+
+        const reviewForm = document.getElementById('public-review-form');
+        if (reviewForm) {
+            reviewForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const btn = reviewForm.querySelector('button[type="submit"]');
+                btn.disabled = true;
+                btn.innerHTML = 'Enviando...';
+
+                const payload = {
+                    name: document.getElementById('pr-name').value,
+                    role: document.getElementById('pr-role').value,
+                    stars: parseInt(document.getElementById('pr-stars').value),
+                    text: document.getElementById('pr-text').value,
+                    initial: document.getElementById('pr-name').value.charAt(0).toUpperCase(),
+                    color: ['#00897B', '#000000', '#00E5FF', '#E91E63', '#FF9800'][Math.floor(Math.random() * 5)]
+                };
+
+                try {
+                    const res = await fetch('/api/testimonials/pending', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (res.ok) {
+                        reviewForm.reset();
+                        // reset stars to 5
+                        starsInput.value = 5;
+                        stars.forEach(s => {
+                            s.classList.add('text-primary');
+                            s.classList.remove('text-surface-variant');
+                            s.setAttribute('data-weight', 'fill');
+                        });
+                        document.getElementById('pr-success-msg').classList.remove('hidden');
+                        setTimeout(() => {
+                            document.getElementById('pr-success-msg').classList.add('hidden');
+                        }, 5000);
+                    }
+                } catch (err) {
+                    console.error(err);
+                } finally {
+                    btn.disabled = false;
+                    btn.innerHTML = 'Enviar Reseña <span class="material-symbols-outlined">send</span>';
+                }
+            });
+        }
+    });
+</script>
+
+<!-- Lightbox Modal -->
+<div id="lightbox-modal" class="fixed inset-0 bg-background/95 backdrop-blur-sm z-[100] hidden items-center justify-center p-4">
+    <button onclick="closeLightbox()" class="absolute top-6 right-6 text-primary hover:text-white transition-colors bg-surface-container rounded-none p-2 border-2 border-primary">
+        <span class="material-symbols-outlined text-3xl block">close</span>
+    </button>
+    <div class="max-w-5xl max-h-[90vh] relative w-full h-full flex items-center justify-center">
+        <img loading="lazy" id="lightbox-img" src="" class="max-w-full max-h-full object-contain border-4 border-primary neo-shadow neo-shadow-active shadow-primary" alt="Vista previa">
+    </div>
+</div>
+
+<script>
+    function openLightbox(src) {
+        const modal = document.getElementById('lightbox-modal');
+        const img = document.getElementById('lightbox-img');
+        img.src = src;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+        const modal = document.getElementById('lightbox-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+    }
+
+    // Close on click outside
+    document.getElementById('lightbox-modal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeLightbox();
+        }
+    });
+    
+    // Close on escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && !document.getElementById('lightbox-modal').classList.contains('hidden')) {
+            closeLightbox();
+        }
+    });
+</script>
+</body></html>
